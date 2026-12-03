@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Admin: Daftar Data NO₂ Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-midnight-indigo text-on-secondary px-lg h-14 flex items-center justify-between">
+    <div class="flex items-center gap-sm">
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-label="Kembali ke Dashboard" class="w-9 h-9 rounded flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <span class="font-title text-title-md text-on-secondary">Daftar Data NO₂</span>
+    </div>
+    <a href="../admin-tambah-periode-mobile/AdminTambahPeriodeMobile.html" class="px-md py-xs rounded bg-bordeaux text-on-primary font-label text-label-sm">+ Tambah</a>
+  </header>
+
+  <main class="flex-1 px-lg py-xl space-y-lg">
+    <!-- Tab Data Aktif vs Sampah -->
+    <div class="grid grid-cols-2 gap-xs bg-surface border border-border-neutral rounded-lg p-xs">
+      <a href="#aktif" class="py-sm rounded bg-bordeaux text-on-primary font-label text-label-sm text-center">Data Aktif</a>
+      <a href="../admin-sampah-mobile/AdminSampahMobile.html" class="py-sm rounded text-marron-fonce font-label text-label-sm text-center">Sampah (2)</a>
+    </div>
+
+    <section class="space-y-md">
+      <!-- Kartu 1: Draft -->
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-xs">
+            <span class="font-mono text-title-md font-semibold text-marron-fonce">2026-02</span>
+            <span class="px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI</span>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-surface-alt border border-border-neutral font-label text-label-sm">Draft</span>
+        </div>
+        <p class="font-body text-label-sm text-text-secondary">37/37 kec. · Contoh desain</p>
+        <div class="grid grid-cols-2 gap-xs pt-xs">
+          <a href="../admin-detail-periode-mobile/AdminDetailPeriodeMobile.html" class="py-xs rounded border border-border-neutral text-center font-label text-label-sm">Lihat Detail</a>
+          <a href="../admin-edit-data-mobile/AdminEditDataMobile.html" class="py-xs rounded border border-border-neutral text-center font-label text-label-sm">Edit Data</a>
+          <a href="../admin-pratinjau-publikasi-mobile/AdminPratinjauPublikasiMobile.html" class="py-xs rounded bg-bordeaux text-on-primary text-center font-label text-label-sm">Publikasikan</a>
+          <a href="../admin-hapus-konfirmasi-mobile/AdminHapusKonfirmasiMobile.html" class="py-xs rounded border border-bordeaux/40 text-status-error-text text-center font-label text-label-sm">Hapus</a>
+        </div>
+      </div>
+
+      <!-- Kartu 2: Dipublikasikan · Ada revisi draft -->
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+        <div class="flex items-center justify-between gap-xs">
+          <span class="font-mono text-title-md font-semibold text-marron-fonce">2025-12</span>
+          <span class="px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">Dipublikasikan · Ada revisi draft</span>
+        </div>
+        <p class="font-body text-label-sm text-text-secondary">Observasi · 37/37 kec. · Contoh desain</p>
+        <div class="grid grid-cols-2 gap-xs pt-xs">
+          <a href="../admin-detail-periode-mobile/AdminDetailPeriodeMobile.html" class="py-xs rounded border border-border-neutral text-center font-label text-label-sm">Lihat Detail</a>
+          <a href="../admin-edit-data-mobile/AdminEditDataMobile.html" class="py-xs rounded border border-bordeaux text-bordeaux text-center font-label text-label-sm">Edit Data</a>
+          <button type="button" class="py-xs rounded border border-border-neutral text-center font-label text-label-sm">Tarik dari Publik</button>
+          <a href="../admin-hapus-konfirmasi-mobile/AdminHapusKonfirmasiMobile.html" class="py-xs rounded border border-bordeaux/40 text-status-error-text text-center font-label text-label-sm">Hapus</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

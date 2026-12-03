@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — State: Loading, Gagal Memuat, Tidak Ada Data &amp; Pencarian Kosong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Navbar Publik Ringkas -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-neutral">
+    <div class="px-xl h-14 flex items-center justify-between gap-xl">
+      <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-md">
+        <span class="w-8 h-8 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-bordeaux tracking-tight whitespace-nowrap">ATMOSFERA LAMPUNG</span>
+      </a>
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-xl">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Beranda</a>
+        <a href="../eksplorasi-peta-desktop/EksplorasiPetaDesktop.html" aria-current="page" class="py-md font-label text-label-lg text-bordeaux border-b-2 border-bordeaux">Jelajahi Peta</a>
+        <a href="../tren-data-desktop/TrenDataDesktop.html" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Tren &amp; Data</a>
+        <a href="../tentang-platform-desktop/TentangPlatformDesktop.html" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Tentang Platform</a>
+      </nav>
+      <a href="#admin" class="inline-flex items-center gap-xs px-md py-xs rounded text-text-secondary hover:text-bordeaux">
+        <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Masuk Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-[860px] relative">
+    <!-- Sidebar Kiri: Katalog Varian State Terpisah (Bukan Muncul Bersamaan di Produksi) -->
+    <aside class="w-[360px] shrink-0 bg-surface border-r border-border-neutral p-lg flex flex-col gap-md z-20 overflow-y-auto">
+      <div class="border-b border-border-neutral pb-md">
+        <span class="inline-block px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm mb-xs">Spesifikasi State UI</span>
+        <h1 class="font-title text-title-lg text-marron-fonce">Varian Kondisi Peta</h1>
+        <p class="font-body text-body-md text-text-secondary">Masing-masing varian tampil sesuai kondisi aktual, tidak bersamaan.</p>
+      </div>
+
+      <!-- Varian 1: Sedang Memuat -->
+      <section class="border border-border-neutral rounded-md p-md bg-surface-alt space-y-sm" aria-busy="true">
+        <span class="inline-block font-mono text-mono-sm text-bordeaux uppercase">Varian 1 · Sedang memuat</span>
+        <div class="flex items-center gap-sm">
+          <i data-lucide="loader-2" class="w-4 h-4 text-bordeaux animate-spin" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-bordeaux">Memuat periode Jan 2021...</span>
+        </div>
+        <div class="h-3.5 w-3/4 rounded bg-surface animate-pulse"></div>
+        <div class="h-3.5 w-1/2 rounded bg-surface animate-pulse"></div>
+      </section>
+
+      <!-- Varian 2: Gagal Memuat (Mempertahankan Filter Pengguna + Tombol Coba Lagi) -->
+      <section role="alert" class="bg-status-error-bg border border-status-error-border rounded-md p-md space-y-xs">
+        <span class="inline-block font-mono text-mono-sm text-status-error-text uppercase">Varian 2 · Gagal memuat</span>
+        <div class="flex items-start gap-sm">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-status-error-text shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div>
+            <p class="font-label text-label-lg text-status-error-text">Gagal memuat lapisan data</p>
+            <p class="font-body text-body-md text-status-error-text mt-xs">
+              Pilihan filter (<span class="font-semibold">Bulanan · Jan 2021 · Area 5 km</span>) tetap dipertahankan.
+            </p>
+            <button type="button" class="mt-sm inline-flex items-center gap-xs px-md py-xs rounded bg-bordeaux text-on-primary font-label text-label-sm hover:bg-bordeaux-hover">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Coba Lagi</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Varian 3: Pencarian Tanpa Hasil -->
+      <section class="border border-border-neutral rounded-md p-md bg-surface space-y-sm">
+        <span class="inline-block font-mono text-mono-sm text-text-secondary uppercase">Varian 3 · Pencarian kosong</span>
+        <label for="search-empty" class="sr-only">Cari Kecamatan</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-md flex items-center text-text-secondary pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <input id="search-empty" type="search" value="Metro Selatan" class="w-full pl-3xl pr-md py-sm rounded bg-surface border border-bordeaux text-body-md text-marron-fonce focus:outline-none focus:ring-2 focus:ring-midnight-indigo">
+        </div>
+        <div role="status" class="bg-surface-alt border border-border-neutral rounded-md p-md text-center">
+          <p class="font-label text-label-lg text-marron-fonce">Kecamatan tidak ditemukan</p>
+          <p class="font-body text-body-md text-marron-fonce mt-xs">
+            Cakupan hanya 37 kecamatan di Bandar Lampung dan Lampung Selatan.
+          </p>
+          <button type="button" class="mt-xs font-label text-label-sm text-bordeaux hover:underline">Reset pencarian</button>
+        </div>
+      </section>
+
+      <!-- Varian 4: Data Berhasil Diperbarui -->
+      <section role="status" class="bg-status-published-bg rounded-md p-md space-y-xs">
+        <span class="inline-block font-mono text-mono-sm text-status-published-text uppercase">Varian 4 · Berhasil</span>
+        <div class="flex items-center gap-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-status-published-text shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-status-published-text">Data berhasil diperbarui · Periode 2021–2025 tersedia.</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Kanvas Peta dengan Poligon "Tidak Ada Data" (Abu-abu) + Timeline Mode Bulanan -->
+    <main class="flex-1 relative bg-surface-alt overflow-hidden flex flex-col">
+      <div class="relative flex-1 min-h-[760px]">
+        <svg viewBox="0 0 1100 780" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1100" height="780" fill="#E3EDF0"></rect>
+          <path d="M260,600 Q390,560 520,650 T820,700 L1100,740 L1100,780 L0,780 L0,560 Z" fill="#D6E4E8"></path>
+          <path d="M0,0 L1100,0 L1100,490 C1045,510 1005,595 975,660 C940,710 890,700 855,655 C810,605 775,560 705,540 C640,525 595,480 530,480 C465,480 415,540 350,555 C295,570 250,515 200,475 C135,430 70,455 0,410 Z" fill="#F5F2EB" stroke="#CFC7BC" stroke-width="1.5"></path>
+
+          <g fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1.5">
+            <path d="M210,280 L310,250 L340,340 L240,375 Z" fill="#FB923C"></path>
+            <path d="M160,340 L240,375 L225,465 L145,435 Z" fill="#FEF08A"></path>
+            <!-- Tidak Ada Data (Abu-abu #9CA3AF, BUKAN Nol) -->
+            <path d="M240,375 L340,340 L365,435 L270,465 Z" fill="#9CA3AF" stroke="#16131F" stroke-width="2"></path>
+            <path d="M340,340 L430,330 L445,425 L365,435 Z" fill="#FB923C"></path>
+            <path d="M430,330 L610,290 L625,415 L445,425 Z" fill="#FEF08A"></path>
+            <path d="M610,290 L770,270 L780,415 L625,415 Z" fill="#9CA3AF" stroke="#16131F" stroke-width="2"></path>
+            <path d="M910,395 L1030,385 L1015,530 L925,530 Z" fill="#FEF08A"></path>
+            <path d="M855,530 L1015,530 L975,660 L855,655 Z" fill="#DC2626"></path>
+          </g>
+
+          <!-- Tooltip Tidak Ada Data -->
+          <g transform="translate(260, 290)">
+            <rect x="0" y="0" width="225" height="56" rx="8" fill="#16131F"></rect>
+            <text x="12" y="21" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Tanjungkarang Pusat</text>
+            <text x="12" y="39" fill="#F0D9E4" font-family="IBM Plex Mono, monospace" font-size="12">Tidak ada data (bukan nol)</text>
+          </g>
+        </svg>
+
+        <!-- Indikator Sedang Memuat di Peta -->
+        <div role="status" class="absolute top-lg left-1/2 -translate-x-1/2 bg-surface border border-border-neutral rounded-full px-lg py-sm shadow-md flex items-center gap-sm">
+          <i data-lucide="loader-2" class="w-4 h-4 text-bordeaux animate-spin" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-marron-fonce">Sedang memuat lapisan NO₂ periode Januari 2021...</span>
+        </div>
+
+        <!-- Legenda dengan Swatch Abu-abu "Tidak ada data" -->
+        <div class="absolute bottom-lg left-lg bg-surface border border-border-neutral rounded-md p-md shadow-sm">
+          <span class="block font-label text-label-sm text-marron-fonce mb-xs">Kolom NO₂ (µmol/m²)</span>
+          <div class="flex items-center gap-xs mb-sm">
+            <span class="w-6 h-2.5 rounded-sm bg-no2-low"></span>
+            <span class="w-6 h-2.5 rounded-sm bg-no2-mid"></span>
+            <span class="w-6 h-2.5 rounded-sm bg-no2-high"></span>
+            <span class="w-6 h-2.5 rounded-sm bg-no2-max"></span>
+          </div>
+          <div class="pt-xs border-t border-border-neutral flex items-center gap-sm">
+            <span class="w-5 h-3 rounded-sm bg-no-data border border-marron-fonce inline-block"></span>
+            <span class="font-label text-label-sm text-marron-fonce">Tidak ada data (bukan nol)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline Mode Bulanan (Aktif hanya di Mode Bulanan) -->
+      <div class="bg-surface-alt border-t border-border-neutral px-xl py-md flex items-center gap-xl">
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" disabled aria-label="Memuat" class="w-8 h-8 rounded bg-surface border border-border-neutral flex items-center justify-center text-text-secondary">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="flex-1 flex flex-col gap-xs">
+          <div class="flex items-center justify-between font-mono text-mono-sm">
+            <span class="text-bordeaux font-semibold">Mode Bulanan: Jan 2021 (Sedang memuat...)</span>
+            <span class="text-marron-fonce">Des 2025</span>
+          </div>
+          <input type="range" min="1" max="60" value="1" disabled aria-label="Slider periode sedang memuat" class="w-full accent-bordeaux h-2">
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

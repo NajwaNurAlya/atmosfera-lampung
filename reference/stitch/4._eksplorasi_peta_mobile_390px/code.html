@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Jelajahi Peta Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Navbar Mobile -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-neutral">
+    <div class="px-lg h-14 flex items-center justify-between gap-md">
+      <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-bordeaux">ATMOSFERA LAMPUNG</span>
+      </a>
+      <button type="button" aria-label="Buka menu navigasi" class="w-10 h-10 rounded flex items-center justify-center text-marron-fonce hover:bg-surface-alt">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+    <!-- Ringkasan Filter Aktif (Mode Bulanan agar Timeline Aktif Sesuai Aturan) -->
+    <div class="px-lg py-xs bg-surface-alt border-t border-border-neutral flex items-center justify-between gap-sm overflow-x-auto">
+      <div class="flex items-center gap-xs shrink-0">
+        <span class="px-sm py-xs rounded bg-bordeaux-soft text-bordeaux font-label text-label-sm">Bulanan: Des 2025</span>
+        <span class="px-sm py-xs rounded bg-surface border border-border-neutral text-marron-fonce font-label text-label-sm">37 Kec.</span>
+        <span class="px-sm py-xs rounded bg-surface border border-border-neutral text-marron-fonce font-label text-label-sm">Area 5 km</span>
+      </div>
+      <button type="button" class="font-label text-label-sm text-bordeaux shrink-0 underline">Tutup</button>
+    </div>
+  </header>
+
+  <!-- Area Peta Utama (Mobile) -->
+  <main class="flex-1 relative flex flex-col">
+    <div class="relative h-[400px] bg-surface-alt overflow-hidden">
+      <svg viewBox="0 0 390 400" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="400" fill="#E3EDF0"></rect>
+        <path d="M0,0 L390,0 L390,255 C365,275 340,320 310,335 C275,350 235,320 195,305 C155,290 110,270 65,280 C35,288 15,280 0,265 Z" fill="#F5F2EB" stroke="#CFC7BC" stroke-width="1"></path>
+        <g fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1.2">
+          <path d="M75,110 L130,95 L145,140 L90,155 Z" fill="#FB923C"></path>
+          <path d="M40,140 L90,155 L85,205 L35,190 Z" fill="#FEF08A"></path>
+          <path d="M130,95 L195,90 L205,140 L145,140 Z" fill="#DC2626"></path>
+          <path d="M195,90 L265,75 L275,135 L205,140 Z" fill="#FEF08A"></path>
+          <path d="M265,75 L335,85 L345,150 L275,135 Z" fill="#FB923C"></path>
+          <path d="M275,135 L345,150 L355,220 L290,210 Z" fill="#DC2626"></path>
+          <path d="M290,210 L355,220 L335,295 L275,275 Z" fill="#7F1D1D"></path>
+        </g>
+        <circle cx="315" cy="260" r="38" fill="#16131F" fill-opacity="0.1" stroke="#16131F" stroke-width="1.2" stroke-dasharray="4 3"></circle>
+        <g font-family="Manrope, sans-serif" font-size="10" font-weight="600" fill="#16131F">
+          <text x="125" y="130" text-anchor="middle">Bandar Lampung</text>
+          <text x="315" y="255" text-anchor="middle" fill="#FFFFFF">Bakauheni</text>
+        </g>
+        <text x="195" y="345" font-family="Source Serif 4, serif" font-size="11" font-style="italic" fill="#595C7E" text-anchor="middle">Teluk Lampung</text>
+      </svg>
+
+      <!-- Badge Pratinjau -->
+      <div class="absolute top-md left-md bg-surface/95 border border-border-neutral rounded px-sm py-xs shadow-sm">
+        <span class="font-label text-label-sm text-marron-fonce">Pratinjau peta</span>
+      </div>
+
+      <!-- Kontrol Zoom Mobile -->
+      <div class="absolute top-md right-md flex flex-col bg-surface border border-border-neutral rounded shadow-sm overflow-hidden">
+        <button type="button" aria-label="Perbesar peta" class="w-10 h-10 flex items-center justify-center text-marron-fonce border-b border-border-neutral">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Perkecil peta" class="w-10 h-10 flex items-center justify-center text-marron-fonce">
+          <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Legenda & Atribusi (Tidak saling menutup) -->
+      <div class="absolute bottom-sm left-sm bg-surface/95 border border-border-neutral rounded px-sm py-xs shadow-sm">
+        <div class="flex items-center gap-xs">
+          <span class="w-3.5 h-2 rounded-sm bg-no2-low"></span>
+          <span class="w-3.5 h-2 rounded-sm bg-no2-mid"></span>
+          <span class="w-3.5 h-2 rounded-sm bg-no2-high"></span>
+          <span class="w-3.5 h-2 rounded-sm bg-no2-max"></span>
+          <span class="font-mono text-mono-sm text-marron-fonce ml-xs">15–41 µmol/m²</span>
+        </div>
+      </div>
+      <div class="absolute bottom-sm right-sm bg-surface/95 border border-border-neutral rounded px-xs py-0.5">
+        <span class="font-mono text-mono-sm text-text-secondary">© OSM · S5P</span>
+      </div>
+    </div>
+
+    <!-- Timeline Mode Bulanan Terjangkau -->
+    <div class="bg-surface border-t border-border-neutral px-lg py-sm flex items-center gap-md">
+      <button type="button" aria-label="Putar linimasa bulanan" class="w-9 h-9 rounded bg-bordeaux text-on-primary flex items-center justify-center shrink-0">
+        <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+      <div class="flex-1">
+        <div class="flex justify-between font-mono text-mono-sm text-marron-fonce mb-xs">
+          <span>Jan 2021</span>
+          <span class="text-bordeaux font-semibold">Des 2025 (60/60)</span>
+        </div>
+        <input type="range" min="1" max="60" value="60" aria-label="Slider periode bulanan" class="w-full accent-bordeaux h-1.5">
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Kontrol (Satu sheet aktif, tidak menumpuk dengan profil) -->
+    <section aria-label="Panel Kontrol Peta" class="bg-surface border-t border-border-neutral rounded-t-lg shadow-lg px-lg pt-md pb-xl flex-1">
+      <div class="w-10 h-1 rounded-full bg-border-neutral mx-auto mb-md"></div>
+      <div class="flex items-center justify-between mb-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-marron-fonce">Kontrol &amp; Filter</h2>
+        <button type="button" aria-label="Tutup panel kontrol" class="w-8 h-8 rounded border border-border-neutral flex items-center justify-center text-marron-fonce">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="space-y-md">
+        <div>
+          <label for="mobile-search" class="block font-label text-label-lg text-marron-fonce mb-xs">Cari Kecamatan</label>
+          <input id="mobile-search" type="search" placeholder="Contoh: Bakauheni, Kedaton..." class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md text-marron-fonce">
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" class="px-md py-sm rounded border border-bordeaux bg-bordeaux-soft font-label text-label-sm text-bordeaux text-left">
+            Mode: Bulanan
+          </button>
+          <button type="button" class="px-md py-sm rounded border border-border-neutral bg-surface font-label text-label-sm text-marron-fonce text-left">
+            Area 5 km: Semua
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-sm border-t border-border-neutral">
+          <span class="font-label text-label-lg text-marron-fonce">Pelabuhan &amp; Area 5 km</span>
+          <input type="checkbox" checked class="rounded text-bordeaux w-5 h-5">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="m-map-simulasi-banner" role="status" class="hidden fixed top-16 left-lg right-lg z-50 bg-simulasi-bg text-simulasi-text border border-simulasi-border rounded-lg px-md py-xs shadow-md font-label text-label-sm text-center">
+    <strong>SIMULASI</strong> · Menampilkan periode <span id="m-map-sim-p">2026-02</span>
+  </div>
+  <script>
+    (function () {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get('mode') === 'SIMULASI') {
+        document.getElementById('m-map-sim-p').textContent = q.get('periode') || '2026-02';
+        document.getElementById('m-map-simulasi-banner').classList.remove('hidden');
+      }
+    })();
+  </script>
+
+
+</body></html>

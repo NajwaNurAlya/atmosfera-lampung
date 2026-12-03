@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — State: Mode Perubahan &amp; Layer Aktif</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Navbar Publik Ringkas -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-neutral">
+    <div class="px-xl h-14 flex items-center justify-between gap-xl">
+      <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-md">
+        <span class="w-8 h-8 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-bordeaux tracking-tight whitespace-nowrap">ATMOSFERA LAMPUNG</span>
+      </a>
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-xl">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Beranda</a>
+        <a href="../eksplorasi-peta-desktop/EksplorasiPetaDesktop.html" aria-current="page" class="py-md font-label text-label-lg text-bordeaux border-b-2 border-bordeaux">Jelajahi Peta</a>
+        <a href="#tren-data" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Tren &amp; Data</a>
+        <a href="#tentang-platform" class="py-md font-label text-label-lg text-marron-fonce hover:text-bordeaux">Tentang Platform</a>
+      </nav>
+      <a href="#admin" class="inline-flex items-center gap-xs px-md py-xs rounded text-text-secondary hover:text-bordeaux">
+        <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm">Masuk Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-[860px] relative">
+    <!-- Sidebar Kiri: Mode Perubahan (Periode Awal & Akhir) + Layer Aktif -->
+    <aside class="w-[348px] shrink-0 bg-surface border-r border-border-neutral p-lg flex flex-col gap-lg overflow-y-auto z-20">
+      <div class="border-b border-border-neutral pb-md">
+        <span class="font-label text-label-sm text-bordeaux">Mode Perubahan Antarperiode</span>
+        <h1 class="font-title text-title-lg text-marron-fonce">Perbandingan Tahunan</h1>
+      </div>
+
+      <!-- Kontrol Mode Perubahan: Periode Awal & Akhir (Tingkat waktu sama, tanpa pemutar bulanan) -->
+      <div class="bg-bordeaux-soft border border-bordeaux rounded-md p-md space-y-sm">
+        <div class="grid grid-cols-2 gap-sm">
+          <div>
+            <label for="periode-awal" class="block font-label text-label-sm text-marron-fonce mb-xs">Periode awal</label>
+            <select id="periode-awal" class="w-full px-sm py-xs rounded bg-surface border border-border-neutral font-mono text-mono-sm text-marron-fonce">
+              <option selected>2021</option>
+              <option>2022</option>
+              <option>2023</option>
+              <option>2024</option>
+            </select>
+          </div>
+          <div>
+            <label for="periode-akhir" class="block font-label text-label-sm text-marron-fonce mb-xs">Periode akhir</label>
+            <select id="periode-akhir" class="w-full px-sm py-xs rounded bg-surface border border-border-neutral font-mono text-mono-sm text-marron-fonce">
+              <option selected>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+            </select>
+          </div>
+        </div>
+        <p class="font-body text-label-sm text-marron-fonce">
+          Perubahan dihitung sebagai <strong>nilai periode akhir dikurangi periode awal</strong> (2025 − 2021). Turun pada 35 kecamatan; naik pada Penengahan &amp; Candipuro.
+        </p>
+      </div>
+
+      <!-- Semua Layer Aktif -->
+      <div class="space-y-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-marron-fonce">Layer Aktif</span>
+          <span class="px-sm py-xs rounded-full bg-status-published-bg text-status-published-text font-label text-label-sm">6 aktif</span>
+        </div>
+
+        <div class="border border-border-neutral rounded-md divide-y divide-border-neutral">
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Choropleth Perubahan</span>
+            <span class="font-mono text-mono-sm text-text-secondary">85%</span>
+          </label>
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Poligon pelabuhan</span>
+            <span class="font-mono text-mono-sm text-text-secondary">15</span>
+          </label>
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Area 5 km pelabuhan</span>
+            <span class="font-mono text-mono-sm text-text-secondary">20 kec.</span>
+          </label>
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Kawasan industri (PALAPA)</span>
+            <span class="font-mono text-mono-sm text-text-secondary">44</span>
+          </label>
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Titik SPBU (OSM)</span>
+            <span class="font-mono text-mono-sm text-text-secondary">68</span>
+          </label>
+          <label class="flex items-center justify-between px-md py-sm cursor-pointer">
+            <span class="flex items-center gap-sm font-body text-body-md"><input type="checkbox" checked class="rounded text-bordeaux"> Jalan utama (OSM)</span>
+            <span class="font-mono text-mono-sm text-text-secondary">2.385</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Catatan Pesisir -->
+      <div class="bg-surface-alt border border-border-neutral rounded-md p-md mt-auto">
+        <span class="block font-label text-label-sm text-marron-fonce mb-xs">Catatan Geometri Pesisir</span>
+        <p class="font-body text-body-md text-marron-fonce text-balance">
+          Sebagian poligon pelabuhan berada di batas pesisir studi; kondisi pesisir dapat diperiksa terhadap citra satelit.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Kanvas Peta Diverging + Multi-Layer (Tanpa Pemutar Bulanan) -->
+    <main class="flex-1 relative bg-surface-alt overflow-hidden flex flex-col">
+      <div class="relative flex-1 min-h-[780px]">
+        <svg viewBox="0 0 1100 780" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1100" height="780" fill="#E3EDF0"></rect>
+          <path d="M260,600 Q390,560 520,650 T820,700 L1100,740 L1100,780 L0,780 L0,560 Z" fill="#D6E4E8"></path>
+          <path d="M0,0 L1100,0 L1100,490 C1045,510 1005,595 975,660 C940,710 890,700 855,655 C810,605 775,560 705,540 C640,525 595,480 530,480 C465,480 415,540 350,555 C295,570 250,515 200,475 C135,430 70,455 0,410 Z" fill="#F5F2EB" stroke="#CFC7BC" stroke-width="1.5"></path>
+
+          <!-- Poligon Diverging (Biru = Turun 35 kec, Merah = Naik Penengahan & Candipuro) -->
+          <g fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1.5">
+            <path d="M210,280 L310,250 L340,340 L240,375 Z" fill="#60A5FA"></path>
+            <path d="M160,340 L240,375 L225,465 L145,435 Z" fill="#93C5FD"></path>
+            <path d="M240,375 L340,340 L365,435 L270,465 Z" fill="#3B82F6"></path>
+            <path d="M340,340 L430,330 L445,425 L365,435 Z" fill="#2563EB"></path>
+            <path d="M180,225 L285,185 L310,250 L210,280 Z" fill="#3B82F6"></path>
+            <path d="M285,185 L450,130 L475,240 L310,250 Z" fill="#93C5FD"></path>
+            <path d="M450,130 L615,120 L630,245 L475,240 Z" fill="#BFDBFE"></path>
+            <path d="M430,330 L610,290 L625,415 L445,425 Z" fill="#60A5FA"></path>
+            <path d="M610,290 L770,270 L780,415 L625,415 Z" fill="#93C5FD"></path>
+            <path d="M625,415 L780,415 L795,530 L645,515 Z" fill="#60A5FA"></path>
+            <!-- Candipuro (Naik -> Merah) -->
+            <path d="M780,415 L910,395 L925,530 L795,530 Z" fill="#DC2626"></path>
+            <!-- Penengahan (Naik -> Merah) -->
+            <path d="M910,395 L1030,385 L1015,530 L925,530 Z" fill="#DC2626"></path>
+            <path d="M855,530 L1015,530 L975,660 L855,655 Z" fill="#2563EB"></path>
+          </g>
+
+          <!-- Jalan Utama (2.385 fitur) -->
+          <g stroke="#16131F" stroke-width="2" stroke-opacity="0.75" fill="none">
+            <path d="M245,40 L300,220 L365,375 L540,395 L740,475 L940,615"></path>
+            <path d="M365,375 L460,260 L640,170"></path>
+          </g>
+
+          <!-- Kawasan Industri (44 fitur PALAPA) -->
+          <g fill="#7C3AED" fill-opacity="0.45" stroke="#4C1D95" stroke-width="1.2">
+            <rect x="380" y="345" width="28" height="22" rx="2"></rect>
+            <rect x="495" y="325" width="34" height="26" rx="2"></rect>
+            <rect x="580" y="355" width="26" height="20" rx="2"></rect>
+          </g>
+
+          <!-- Area 5 km & Poligon Pelabuhan -->
+          <g fill="#16131F" fill-opacity="0.08" stroke="#16131F" stroke-width="1.5" stroke-dasharray="6 4">
+            <circle cx="410" cy="405" r="68"></circle>
+            <circle cx="940" cy="615" r="72"></circle>
+          </g>
+          <g fill="#16131F" stroke="#FFFFFF" stroke-width="1.5">
+            <polygon points="400,395 422,390 426,410 402,413"></polygon>
+            <polygon points="930,605 955,602 958,622 932,625"></polygon>
+          </g>
+
+          <!-- Titik SPBU (68 titik) -->
+          <g fill="#FFEDAC" stroke="#16131F" stroke-width="1.5">
+            <circle cx="285" cy="295" r="4.5"></circle>
+            <circle cx="320" cy="340" r="4.5"></circle>
+            <circle cx="475" cy="360" r="4.5"></circle>
+            <circle cx="590" cy="410" r="4.5"></circle>
+            <circle cx="740" cy="465" r="4.5"></circle>
+            <circle cx="885" cy="540" r="4.5"></circle>
+          </g>
+
+          <g font-family="Manrope, sans-serif" font-size="12" font-weight="600" fill="#16131F">
+            <text x="275" y="395" text-anchor="middle">Bandar Lampung</text>
+            <text x="850" y="475" text-anchor="middle" fill="#FFFFFF">Candipuro</text>
+            <text x="970" y="475" text-anchor="middle" fill="#FFFFFF">Penengahan</text>
+            <text x="935" y="590" text-anchor="middle" fill="#FFFFFF">Bakauheni</text>
+          </g>
+        </svg>
+
+        <!-- Badge Pratinjau -->
+        <div class="absolute top-lg left-lg bg-surface border border-border-neutral rounded-md px-md py-sm shadow-sm flex items-center gap-md">
+          <span class="px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">Pratinjau peta</span>
+          <span class="font-mono text-mono-sm text-marron-fonce">Perubahan 2025 − 2021 · µmol/m²</span>
+        </div>
+
+        <!-- Legenda Diverging + Simbol Fasilitas -->
+        <div class="absolute bottom-lg left-lg bg-surface border border-border-neutral rounded-md p-md shadow-sm w-80">
+          <div class="flex items-center justify-between mb-xs">
+            <span class="font-label text-label-sm text-marron-fonce">Perubahan 2025 − 2021 (µmol/m²)</span>
+            <span class="font-mono text-mono-sm text-text-secondary">Contoh desain</span>
+          </div>
+          <div class="grid grid-cols-5 gap-xs mb-xs">
+            <span class="h-2.5 rounded-sm bg-diff-down"></span>
+            <span class="h-2.5 rounded-sm bg-diff-down/50"></span>
+            <span class="h-2.5 rounded-sm bg-diff-neutral"></span>
+            <span class="h-2.5 rounded-sm bg-diff-up/50"></span>
+            <span class="h-2.5 rounded-sm bg-diff-up"></span>
+          </div>
+          <div class="flex justify-between font-mono text-mono-sm text-text-secondary mb-sm">
+            <span>Turun (35)</span>
+            <span>0</span>
+            <span>Naik (2)</span>
+          </div>
+          <div class="pt-xs border-t border-border-neutral grid grid-cols-2 gap-xs text-label-sm text-marron-fonce">
+            <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 bg-midnight-indigo inline-block"></span> Pelabuhan (15)</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-jaune-creme border border-bordeaux inline-block"></span> SPBU (68)</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-full border border-dashed border-midnight-indigo inline-block"></span> Area 5 km</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-4 h-0.5 bg-marron-fonce inline-block"></span> Jalan utama</span>
+          </div>
+        </div>
+
+        <!-- Skala & Atribusi -->
+        <div class="absolute bottom-lg right-lg bg-surface/95 border border-border-neutral rounded px-sm py-xs">
+          <span class="font-mono text-mono-sm text-text-secondary">Pratinjau peta · Leaflet · © OpenStreetMap · Sentinel-5P · BIG · PALAPA</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

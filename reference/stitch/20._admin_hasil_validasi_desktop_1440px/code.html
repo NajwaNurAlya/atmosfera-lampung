@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Admin: Hasil Validasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sidebar Midnight Indigo -->
+  <aside class="w-64 shrink-0 bg-midnight-indigo text-on-secondary flex flex-col justify-between min-h-[1024px] p-lg" aria-label="Navigasi Admin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="space-y-xl">
+      <div class="flex items-center gap-sm px-sm">
+        <span class="w-8 h-8 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div>
+          <span class="block font-title text-title-md text-on-secondary leading-tight">ATMOSFERA</span>
+          <span class="block font-mono text-mono-sm text-bordeaux-soft">Panel Pengelola</span>
+        </div>
+      </div>
+      <nav class="space-y-xs">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i><span>Ringkasan</span>
+        </a>
+        <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-bordeaux-hover text-on-secondary font-label text-label-lg">
+          <i data-lucide="database" class="w-4 h-4" aria-hidden="true"></i><span>Data NO₂</span>
+        </a>
+        <a href="#data-spasial" class="flex items-center justify-between px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <span class="flex items-center gap-md"><i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i><span>Data Spasial</span></span>
+          <span class="font-mono text-mono-sm text-bordeaux-soft">Tetap</span>
+        </a>
+        <a href="#riwayat" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i><span>Riwayat</span>
+        </a>
+      </nav>
+    </div>
+    <a href="../admin-tambah-periode-desktop/AdminTambahPeriodeDesktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-sm">
+      <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i><span>Kembali ke Input</span>
+    </a>
+  </aside>
+
+  <main class="flex-1 p-2xl space-y-xl max-w-[1100px]">
+    <!-- Header & Stepper -->
+    <header class="space-y-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <span id="val-flow-label" class="font-label text-label-sm text-bordeaux uppercase tracking-wider">Langkah 3 · Pemeriksaan Isi Berkas</span>
+          <h1 id="val-title" class="font-headline text-headline-lg text-marron-fonce mt-xs">Hasil Validasi Periode 2026-02 (SIMULASI)</h1>
+        </div>
+        <span id="val-jenis-badge" class="px-md py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI · Bukan Data Satelit Nyata</span>
+      </div>
+
+      <ol class="grid grid-cols-4 gap-sm bg-surface border border-border-neutral rounded-lg p-md">
+        <li class="flex items-center gap-sm px-md py-xs text-status-published-text font-label text-label-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i><span>1. Informasi</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs text-status-published-text font-label text-label-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i><span>2. Input Data</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs rounded bg-bordeaux-soft text-bordeaux font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-bordeaux text-on-primary flex items-center justify-center font-mono text-mono-sm">3</span>
+          <span>Validasi</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs text-marron-fonce font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-surface-alt border border-border-neutral flex items-center justify-center font-mono text-mono-sm">4</span>
+          <span>Pratinjau &amp; Publikasi</span>
+        </li>
+      </ol>
+    </header>
+
+    <!-- Ringkasan Cakupan dari 37 Kecamatan -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg">
+        <span class="font-label text-label-sm text-text-secondary">Cakupan Wilayah</span>
+        <p id="val-cov-count" class="font-mono text-headline-md text-marron-fonce mt-xs">35 / 37 <span class="font-body text-body-md text-text-secondary">kecamatan</span></p>
+        <span id="val-cov-note" class="font-body text-label-sm text-text-secondary">2 kecamatan belum terisi</span>
+      </div>
+      <div id="val-err-card" class="bg-status-error-bg border border-status-error-border rounded-lg p-lg">
+        <span id="val-err-label" class="font-label text-label-sm text-status-error-text">Kesalahan (Menghalangi Publikasi)</span>
+        <p id="val-err-count" class="font-mono text-headline-md text-status-error-text mt-xs">3 <span class="font-body text-body-md">masalah</span></p>
+        <span id="val-err-note" class="font-body text-label-sm text-status-error-text">Harus diperbaiki sebelum publikasi</span>
+      </div>
+      <div class="bg-status-review-bg border border-status-review-border rounded-lg p-lg">
+        <span class="font-label text-label-sm text-status-review-text">Peringatan (Perlu Ditinjau)</span>
+        <p id="val-warn-count" class="font-mono text-headline-md text-status-review-text mt-xs">2 <span class="font-body text-body-md">catatan</span></p>
+        <span id="val-warn-note" class="font-body text-label-sm text-status-review-text">Dapat disimpan sebagai draft</span>
+      </div>
+    </section>
+
+    <!-- Banner Status Setelah Perbaikan & Validasi Ulang -->
+    <div id="val-fixed-banner" role="status" class="hidden bg-status-published-bg border border-status-published-border rounded-lg p-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-status-published-text shrink-0" aria-hidden="true"></i>
+        <p class="font-label text-label-sm text-status-published-text">
+          Perbaikan data diterapkan dan validasi ulang selesai: <span class="font-mono">37/37</span> kecamatan valid, <span class="font-mono">0</span> kesalahan. Siap melanjutkan ke pratinjau publikasi.
+        </p>
+      </div>
+      <button type="button" onclick="setValidationFixed(false)" class="px-md py-xs rounded border border-status-published-border bg-surface text-marron-fonce font-label text-label-sm shrink-0">Reset ke Contoh Belum Diperbaiki</button>
+    </div>
+
+    <!-- Daftar Masalah: Kesalahan vs Peringatan -->
+    <section class="bg-surface border border-border-neutral rounded-lg shadow-sm overflow-hidden">
+      <div class="px-xl py-md bg-surface-alt border-b border-border-neutral flex flex-wrap items-center justify-between gap-md">
+        <h2 class="font-title text-title-lg text-marron-fonce">Rincian Pemeriksaan Baris &amp; Kolom</h2>
+        <span class="font-body text-label-sm text-marron-fonce">Periode yang sudah ada tidak ditimpa diam-diam.</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-alt border-b border-border-neutral font-label text-label-sm text-marron-fonce">
+            <tr>
+              <th class="px-lg py-md">Tingkat</th>
+              <th class="px-lg py-md">Baris</th>
+              <th class="px-lg py-md">Kolom</th>
+              <th class="px-lg py-md">Alasan</th>
+              <th class="px-lg py-md">Cara Memperbaiki</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-neutral font-body text-body-md">
+            <tr class="val-error-row bg-status-error-bg/40">
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-status-error-bg border border-status-error-border text-status-error-text font-label text-label-sm">Kesalahan</span></td>
+              <td class="px-lg py-md font-mono text-mono-sm">Baris 14</td>
+              <td class="px-lg py-md font-mono text-mono-sm">kode_kecamatan</td>
+              <td class="px-lg py-md text-marron-fonce">Kode <span class="font-mono">18.99.01</span> tidak dikenal (tidak terdaftar dalam 37 kecamatan resmi).</td>
+              <td class="px-lg py-md text-marron-fonce">Gunakan kode kecamatan resmi 37 wilayah (mis. <span class="font-mono">18.01.14</span> untuk Bakauheni).</td>
+            </tr>
+            <tr class="val-error-row bg-status-error-bg/40">
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-status-error-bg border border-status-error-border text-status-error-text font-label text-label-sm">Kesalahan</span></td>
+              <td class="px-lg py-md font-mono text-mono-sm">Baris 18</td>
+              <td class="px-lg py-md font-mono text-mono-sm">kode_kecamatan</td>
+              <td class="px-lg py-md text-marron-fonce">Kode duplikat: <span class="font-mono">18.01.14</span> sudah muncul pada baris 12.</td>
+              <td class="px-lg py-md text-marron-fonce">Hapus atau gabungkan baris duplikat agar setiap kecamatan hanya memiliki satu baris.</td>
+            </tr>
+            <tr class="val-error-row bg-status-error-bg/40">
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-status-error-bg border border-status-error-border text-status-error-text font-label text-label-sm">Kesalahan</span></td>
+              <td class="px-lg py-md font-mono text-mono-sm">Baris 29</td>
+              <td class="px-lg py-md font-mono text-mono-sm">nilai_no2</td>
+              <td class="px-lg py-md text-marron-fonce">Nilai bukan angka (<span class="font-mono">&#34;N/A&#34;</span>).</td>
+              <td class="px-lg py-md text-marron-fonce">Isi angka desimal valid. Jika data memang tidak tersedia, tandai sebagai data tidak tersedia agar kekurangan cakupan tercatat (bukan diubah menjadi nol).</td>
+            </tr>
+            <tr>
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">Peringatan</span></td>
+              <td class="px-lg py-md font-mono text-mono-sm">Baris 21</td>
+              <td class="px-lg py-md font-mono text-mono-sm">nilai_no2</td>
+              <td class="px-lg py-md text-marron-fonce">Nilai negatif (<span class="font-mono">−1,98 µmol/m²</span>) dipertahankan apa adanya.</td>
+              <td class="px-lg py-md text-text-secondary">Tinjau kembali; nilai negatif tidak otomatis dihapus atau diubah ke nol.</td>
+            </tr>
+            <tr class="val-cov-warn-row">
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">Peringatan</span></td>
+              <td class="px-lg py-md font-mono text-mono-sm">—</td>
+              <td class="px-lg py-md font-mono text-mono-sm">cakupan</td>
+              <td class="px-lg py-md text-marron-fonce">Cakupan 35/37 kecamatan belum lengkap.</td>
+              <td class="px-lg py-md text-text-secondary">Lengkapi 2 kecamatan tersisa atau simpan sebagai Draft terlebih dahulu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Notifikasi Simpan Draft (Terpisah: Hanya muncul saat Simpan Draft diklik) -->
+    <div id="val-draft-saved" role="status" class="hidden bg-status-published-bg border border-status-published-border rounded-md p-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-status-published-text shrink-0" aria-hidden="true"></i>
+        <p id="val-draft-msg" class="font-label text-label-sm text-status-published-text">Draft tersimpan (2026-02 SIMULASI · 35/37 kecamatan).</p>
+      </div>
+      <button type="button" onclick="simulateSaveFail()" class="font-label text-label-sm text-status-published-text underline">Uji gagal simpan</button>
+    </div>
+    <div id="val-draft-failed" role="alert" class="hidden bg-status-error-bg border border-status-error-border rounded-md p-md flex items-center justify-between gap-md">
+      <div>
+        <p class="font-label text-label-sm text-status-error-text">Gagal menyimpan draft — koneksi terputus sementara.</p>
+        <p class="font-body text-label-sm text-status-error-text">Seluruh data input Anda tetap dipertahankan.</p>
+      </div>
+      <button type="button" onclick="saveValDraft()" class="px-md py-xs rounded bg-bordeaux text-on-primary font-label text-label-sm shrink-0">Coba Lagi</button>
+    </div>
+
+    <!-- Aksi Validasi -->
+    <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-border-neutral">
+      <a id="val-back-btn" href="../admin-tambah-periode-desktop/AdminTambahPeriodeDesktop.html" class="px-xl py-sm rounded border border-bordeaux text-bordeaux font-label text-label-lg hover:bg-bordeaux-soft">
+        ← Perbaiki Data
+      </a>
+      <div class="flex flex-wrap items-center gap-md">
+        <button type="button" onclick="saveValDraft()" class="px-xl py-sm rounded border border-border-neutral bg-surface text-marron-fonce font-label text-label-lg hover:bg-surface-alt">
+          Simpan Draft
+        </button>
+        <button id="btn-revalidate" type="button" onclick="setValidationFixed(true)" class="px-xl py-sm rounded border border-bordeaux bg-bordeaux-soft text-bordeaux font-label text-label-lg hover:bg-decanting/30">
+          Perbaiki &amp; Validasi Ulang
+        </button>
+        <a id="btn-to-preview" href="../admin-pratinjau-publikasi-desktop/AdminPratinjauPublikasiDesktop.html?periode=2026-02&amp;jenis=SIMULASI&amp;flow=tambah" aria-disabled="true" tabindex="-1" class="px-xl py-sm rounded bg-surface-alt border border-border-neutral text-marron-fonce font-label text-label-lg cursor-not-allowed pointer-events-none">
+          Lanjut ke Pratinjau &amp; Publikasi →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const savedTambah = JSON.parse(sessionStorage.getItem('atmosfera_tambah_state') || 'null');
+      const flow = params.get('flow') || 'tambah';
+      const periode = params.get('periode') || (flow === 'edit' ? '2025-12' : (savedTambah && savedTambah.periode) || '2026-02');
+      const jenis = params.get('jenis') || (flow === 'edit' ? 'Observasi' : (savedTambah && savedTambah.jenis) || 'SIMULASI');
+
+      const titleEl = document.getElementById('val-title');
+      const badgeEl = document.getElementById('val-jenis-badge');
+      const backBtn = document.getElementById('val-back-btn');
+      const nextBtn = document.getElementById('btn-to-preview');
+      const flowLabel = document.getElementById('val-flow-label');
+
+      titleEl.textContent = 'Hasil Validasi Periode ' + periode + ' (' + jenis + ')';
+      if (jenis === 'SIMULASI') {
+        badgeEl.textContent = 'SIMULASI · Bukan Data Satelit Nyata';
+        badgeEl.className = 'px-md py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm';
+      } else {
+        badgeEl.textContent = 'Observasi · Data Resmi';
+        badgeEl.className = 'px-md py-xs rounded-full bg-surface-alt text-marron-fonce border border-border-neutral font-label text-label-sm';
+      }
+
+      if (flow === 'edit') {
+        flowLabel.textContent = 'Revisi Draft · Validasi Ulang Perubahan';
+        backBtn.href = '../admin-edit-data-desktop/AdminEditDataDesktop.html?periode=' + encodeURIComponent(periode);
+      } else {
+        backBtn.href = '../admin-tambah-periode-desktop/AdminTambahPeriodeDesktop.html';
+      }
+      nextBtn.href = '../admin-pratinjau-publikasi-desktop/AdminPratinjauPublikasiDesktop.html?periode=' + encodeURIComponent(periode) + '&jenis=' + encodeURIComponent(jenis) + '&flow=' + encodeURIComponent(flow);
+
+      window.setValidationFixed = function (fixed) {
+        document.querySelectorAll('.val-error-row, .val-cov-warn-row').forEach(r => r.classList.toggle('hidden', fixed));
+        document.getElementById('val-fixed-banner').classList.toggle('hidden', !fixed);
+        document.getElementById('btn-revalidate').classList.toggle('hidden', fixed);
+
+        const errCard = document.getElementById('val-err-card');
+        const errLabel = document.getElementById('val-err-label');
+        const errCount = document.getElementById('val-err-count');
+        const errNote = document.getElementById('val-err-note');
+
+        if (fixed) {
+          document.getElementById('val-cov-count').innerHTML = '37 / 37 <span class="font-body text-body-md text-text-secondary">kecamatan</span>';
+          document.getElementById('val-cov-note').textContent = 'Seluruh kecamatan terisi';
+          errCard.className = 'bg-status-published-bg border border-status-published-border rounded-lg p-lg';
+          errLabel.className = 'font-label text-label-sm text-status-published-text';
+          errLabel.textContent = 'Kesalahan (Siap Publikasi)';
+          errCount.className = 'font-mono text-headline-md text-status-published-text mt-xs';
+          errCount.innerHTML = '0 <span class="font-body text-body-md">masalah</span>';
+          errNote.className = 'font-body text-label-sm text-status-published-text';
+          errNote.textContent = 'Lolos pemeriksaan struktur & kode';
+          document.getElementById('val-warn-count').innerHTML = '1 <span class="font-body text-body-md">catatan</span>';
+          nextBtn.removeAttribute('aria-disabled');
+          nextBtn.removeAttribute('tabindex');
+          nextBtn.className = 'px-xl py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg hover:bg-bordeaux-hover';
+        } else {
+          document.getElementById('val-cov-count').innerHTML = '35 / 37 <span class="font-body text-body-md text-text-secondary">kecamatan</span>';
+          document.getElementById('val-cov-note').textContent = '2 kecamatan belum terisi';
+          errCard.className = 'bg-status-error-bg border border-status-error-border rounded-lg p-lg';
+          errLabel.className = 'font-label text-label-sm text-status-error-text';
+          errLabel.textContent = 'Kesalahan (Menghalangi Publikasi)';
+          errCount.className = 'font-mono text-headline-md text-status-error-text mt-xs';
+          errCount.innerHTML = '3 <span class="font-body text-body-md">masalah</span>';
+          errNote.className = 'font-body text-label-sm text-status-error-text';
+          errNote.textContent = 'Harus diperbaiki sebelum publikasi';
+          document.getElementById('val-warn-count').innerHTML = '2 <span class="font-body text-body-md">catatan</span>';
+          nextBtn.setAttribute('aria-disabled', 'true');
+          nextBtn.setAttribute('tabindex', '-1');
+          nextBtn.className = 'px-xl py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg opacity-50 pointer-events-none';
+        }
+        if (savedTambah && flow === 'tambah') {
+          savedTambah.validated = fixed;
+          sessionStorage.setItem('atmosfera_tambah_state', JSON.stringify(savedTambah));
+        }
+      };
+
+      window.saveValDraft = function () {
+        document.getElementById('val-draft-failed').classList.add('hidden');
+        const cov = document.getElementById('btn-revalidate').classList.contains('hidden') ? '37/37' : '35/37';
+        document.getElementById('val-draft-msg').textContent = 'Draft tersimpan (' + periode + ' ' + jenis + ' · ' + cov + ' kecamatan).';
+        document.getElementById('val-draft-saved').classList.remove('hidden');
+      };
+      window.simulateSaveFail = function () {
+        document.getElementById('val-draft-saved').classList.add('hidden');
+        document.getElementById('val-draft-failed').classList.remove('hidden');
+      };
+
+      // If edit flow on 2025-12, default to fixed/valid state ready for preview
+      if (flow === 'edit' || (savedTambah && savedTambah.validated)) {
+        setValidationFixed(true);
+      }
+    })();
+  </script>
+
+
+</body></html>

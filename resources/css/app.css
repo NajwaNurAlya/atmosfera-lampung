@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/forms";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    /* Brand & Palette Tokens */
+    --color-bordeaux: #16131F;
+    --color-bordeaux-hover: #4A3F4B;
+    --color-bordeaux-soft: #F0D9E4;
+    --color-decanting: #C1A0AC;
+    --color-vert-pastel: #BAD797;
+    --color-vert-dark: #203607;
+    --color-jaune-creme: #FFEDAC;
+    --color-rose-poudre: #F0D9E4;
+    --color-marron-fonce: #4A3F4B;
+    --color-midnight-indigo: #16131F;
+
+    /* Neutral Surfaces & Borders */
+    --color-page-bg: #FAF7F9;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F5EDF1;
+    --color-border-neutral: #E5D9E0;
+    --color-text-secondary: #806C79;
+
+    /* Semantic Roles */
+    --color-primary: #16131F;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #F0D9E4;
+    --color-on-primary-container: #16131F;
+    --color-secondary: #16131F;
+    --color-on-secondary: #FFFFFF;
+    --color-surface-container: #F5EDF1;
+    --color-surface-container-low: #FAF7F9;
+    --color-on-surface: #16131F;
+    --color-on-surface-variant: #4A3F4B;
+    --color-outline: #806C79;
+    --color-outline-variant: #E5D9E0;
+
+    /* Status, SIMULASI & Destructive Tokens */
+    --color-status-published-bg: #E8EDE7;
+    --color-status-published-border: #C7D3C5;
+    --color-status-published-text: #465947;
+    --color-status-review-bg: #F3EBDD;
+    --color-status-review-border: #DDCCAE;
+    --color-status-review-text: #715936;
+    --color-status-error-bg: #F3E1E7;
+    --color-status-error-border: #DDB6C3;
+    --color-status-error-text: #853F56;
+    --color-status-info-bg: #F0D9E4;
+    --color-status-info-border: #C1A0AC;
+    --color-status-info-text: #4A3F4B;
+    --color-status-draft-bg: #F5EDF1;
+    --color-status-draft-border: #E5D9E0;
+    --color-status-draft-text: #4A3F4B;
+    --color-simulasi-bg: #F0D9E4;
+    --color-simulasi-text: #16131F;
+    --color-simulasi-border: #806C79;
+    --color-destructive: #853F56;
+    --color-destructive-hover: #713448;
+    --color-on-destructive: #FFFFFF;
+
+    /* Data Colors */
+    --color-no2-low: #FEF08A;
+    --color-no2-mid: #FB923C;
+    --color-no2-high: #DC2626;
+    --color-no2-max: #7F1D1D;
+    --color-diff-down: #2563EB;
+    --color-diff-neutral: #E5E7EB;
+    --color-diff-up: #DC2626;
+    --color-no-data: #9CA3AF;
+
+    /* Typography */
+    --font-display: "Source Serif 4", Georgia, serif;
+    --font-headline: "Source Serif 4", Georgia, serif;
+    --font-title: "Manrope", system-ui, sans-serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-label: "Manrope", system-ui, sans-serif;
+    --font-sans: "Manrope", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* Radii */
+    --radius-sm: 4px;
+    --radius-DEFAULT: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+        background-color: var(--color-page-bg);
+        color: var(--color-on-surface);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-bordeaux);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Leaflet overrides to harmonize with Mauve Editorial theme */
+.leaflet-container {
+    font-family: var(--font-body);
+    background-color: #EFEAE6;
+}
+
+.leaflet-control-attribution {
+    font-size: 11px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #4A3F4B !important;
+    border-top-left-radius: 6px;
+}
