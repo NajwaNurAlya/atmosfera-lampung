@@ -114,7 +114,7 @@ class ImportGisDataCommand extends Command
                 if ($hasPostgis) {
                     $gjStr = json_encode($geom);
                     DB::statement(
-                        'UPDATE districts SET geom = ST_Multi(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326))) WHERE id = ?',
+                        'UPDATE districts SET geom = ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)), 3)) WHERE id = ?',
                         [$gjStr, $district->id]
                     );
                 }
