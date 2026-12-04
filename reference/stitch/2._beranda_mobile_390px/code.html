@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Beranda Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Navbar Mobile -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-neutral">
+    <div class="px-lg h-14 flex items-center justify-between gap-md">
+      <a href="#beranda" class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-bordeaux">ATMOSFERA LAMPUNG</span>
+      </a>
+      <button type="button" aria-label="Buka menu navigasi" class="w-10 h-10 rounded flex items-center justify-center text-marron-fonce hover:bg-surface-alt">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="beranda" class="flex-1">
+    <!-- Hero Mobile -->
+    <section class="px-lg pt-lg pb-lg">
+      <span data-design-text-token="label-sm" class="inline-block px-md py-xs rounded-full bg-surface-alt border border-border-neutral font-label text-label-sm text-marron-fonce mb-sm">
+        Portal Data NO₂ Lampung · Jan 2021–Des 2025
+      </span>
+      <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-marron-fonce text-balance">
+        Kenali pola NO₂ di wilayahmu.
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-marron-fonce mt-xs text-pretty">
+        Jelajahi sebaran dan perubahan kolom NO₂ di Bandar Lampung dan Lampung Selatan. Bandingkan wilayah dan periode, serta lihat konteks aktivitas di sekitarnya.
+      </p>
+
+      <div class="flex flex-col gap-sm mt-md">
+        <a href="../eksplorasi-peta-mobile/EksplorasiPetaMobile.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-bordeaux text-on-primary shadow-sm">
+          <i data-lucide="map" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Peta</span>
+        </a>
+        <a href="#bagaimana-perubahannya-mobile" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface border border-bordeaux text-bordeaux">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Tren NO₂</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pratinjau Peta Mobile dengan Konteks Lampung -->
+    <section class="px-lg pb-lg">
+      <div class="bg-surface border border-border-neutral rounded-lg overflow-hidden shadow-sm">
+        <div class="px-md py-sm border-b border-border-neutral flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-marron-fonce">Pratinjau peta (2021–2025)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">µmol/m²</span>
+        </div>
+        <div class="relative h-60 bg-surface-alt">
+          <svg viewBox="0 0 390 240" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="390" height="240" fill="#E3EDF0"></rect>
+            <path d="M0,0 L390,0 L390,155 C365,175 340,210 310,208 C275,204 245,170 205,175 C165,180 135,200 95,190 C55,180 25,165 0,145 Z" fill="#F5F2EB" stroke="#CFC7BC" stroke-width="1"></path>
+            <g fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1">
+              <path d="M75,85 L125,75 L135,110 L85,120 Z" fill="#FB923C"></path>
+              <path d="M50,110 L85,120 L80,150 L45,140 Z" fill="#FEF08A"></path>
+              <path d="M125,75 L180,70 L185,110 L135,110 Z" fill="#DC2626"></path>
+              <path d="M180,70 L245,60 L255,110 L185,110 Z" fill="#FEF08A"></path>
+              <path d="M245,60 L305,65 L310,120 L255,110 Z" fill="#FB923C"></path>
+              <path d="M255,110 L310,120 L320,165 L265,160 Z" fill="#DC2626"></path>
+              <path d="M290,160 L345,155 L330,202 L285,192 Z" fill="#7F1D1D" stroke="#16131F" stroke-width="1.5"></path>
+            </g>
+            <g font-family="Manrope, sans-serif" font-size="9" font-weight="600" fill="#16131F">
+              <text x="115" y="102" text-anchor="middle">Bandar Lampung</text>
+              <text x="315" y="185" text-anchor="middle" fill="#FFFFFF">Bakauheni</text>
+            </g>
+            <text x="190" y="215" font-family="Source Serif 4, serif" font-size="9" font-style="italic" fill="#595C7E" text-anchor="middle">Teluk Lampung</text>
+          </svg>
+          <div class="absolute bottom-sm left-sm bg-surface border border-border-neutral rounded px-sm py-xs shadow-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-3.5 h-2 rounded-sm bg-no2-low"></span>
+              <span class="w-3.5 h-2 rounded-sm bg-no2-mid"></span>
+              <span class="w-3.5 h-2 rounded-sm bg-no2-high"></span>
+              <span class="w-3.5 h-2 rounded-sm bg-no2-max"></span>
+              <span class="font-mono text-mono-sm text-text-secondary ml-xs">Contoh desain</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. Cakupan Data -->
+    <section class="bg-surface-alt border-y border-border-neutral px-lg py-xl">
+      <div class="flex items-center justify-between mb-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-bordeaux uppercase">Cakupan Data</h2>
+        <span class="font-mono text-mono-sm text-marron-fonce">Jan 2021–Des 2025</span>
+      </div>
+      <p class="font-body text-body-md text-marron-fonce mb-md">
+        Total 2.220 pengamatan kecamatan-bulan selama Januari 2021–Desember 2025.
+      </p>
+      <div class="grid grid-cols-2 gap-md">
+        <div class="bg-surface border border-border-neutral rounded-md p-md">
+          <span data-design-text-token="mono-lg" class="block font-mono text-mono-lg text-bordeaux tabular-nums">37</span>
+          <span data-design-text-token="label-lg" class="block font-label text-label-lg text-marron-fonce">Kecamatan</span>
+        </div>
+        <div class="bg-surface border border-border-neutral rounded-md p-md">
+          <span data-design-text-token="mono-lg" class="block font-mono text-mono-lg text-marron-fonce tabular-nums">60</span>
+          <span data-design-text-token="label-lg" class="block font-label text-label-lg text-marron-fonce">Bulan</span>
+        </div>
+        <div class="bg-surface border border-border-neutral rounded-md p-md">
+          <span data-design-text-token="mono-lg" class="block font-mono text-mono-lg text-marron-fonce tabular-nums">15</span>
+          <span data-design-text-token="label-lg" class="block font-label text-label-lg text-marron-fonce">Pelabuhan</span>
+        </div>
+        <div class="bg-surface border border-border-neutral rounded-md p-md">
+          <span data-design-text-token="mono-lg" class="block font-mono text-mono-lg text-marron-fonce tabular-nums">68</span>
+          <span data-design-text-token="label-lg" class="block font-label text-label-lg text-marron-fonce">Titik SPBU</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Bagaimana Perubahannya? & C. Sorotan Wilayah -->
+    <section id="bagaimana-perubahannya-mobile" class="px-lg py-xl flex flex-col gap-lg">
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-marron-fonce">
+          Bagaimana Perubahannya?
+        </h2>
+        <div class="mt-md grid grid-cols-5 gap-xs text-center">
+          <div class="bg-surface-alt rounded p-xs">
+            <span class="block font-mono text-mono-sm text-marron-fonce">2021</span>
+            <span class="block font-mono text-mono-sm text-marron-fonce font-semibold">22,10</span>
+          </div>
+          <div class="bg-surface-alt rounded p-xs">
+            <span class="block font-mono text-mono-sm text-marron-fonce">2022</span>
+            <span class="block font-mono text-mono-sm text-marron-fonce font-semibold">21,70</span>
+          </div>
+          <div class="bg-surface-alt rounded p-xs">
+            <span class="block font-mono text-mono-sm text-marron-fonce">2023</span>
+            <span class="block font-mono text-mono-sm text-bordeaux font-semibold">24,00</span>
+          </div>
+          <div class="bg-surface-alt rounded p-xs">
+            <span class="block font-mono text-mono-sm text-marron-fonce">2024</span>
+            <span class="block font-mono text-mono-sm text-marron-fonce font-semibold">22,64</span>
+          </div>
+          <div class="bg-bordeaux-soft rounded p-xs border border-bordeaux">
+            <span class="block font-mono text-mono-sm text-bordeaux">2025</span>
+            <span class="block font-mono text-mono-sm text-bordeaux font-semibold">18,06</span>
+          </div>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-md">
+          Rata-rata tahun 2025 lebih rendah dibandingkan 2021. Jelajahi peta untuk melihat perubahan di setiap kecamatan.
+        </p>
+      </div>
+
+      <!-- C. Sorotan Wilayah (Dipisahkan Tinggi & Rendah) -->
+      <div class="bg-surface border border-border-neutral rounded-md p-lg space-y-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-marron-fonce">Sorotan Wilayah</h3>
+        <p class="font-body text-body-md text-text-secondary">
+          Nilai tahunan turun pada <strong class="text-marron-fonce">35 dari 37 kecamatan</strong> antara 2021 dan 2025.
+        </p>
+        <div class="bg-surface-alt rounded p-md">
+          <span class="block font-label text-label-sm text-bordeaux">Rata-rata 5 tahun tertinggi</span>
+          <p class="font-body text-body-md text-marron-fonce mt-xs">
+            Bakauheni (<span class="font-mono font-semibold">40,8</span>), Ketapang (<span class="font-mono">34,1</span>), Raja Basa (<span class="font-mono">27,9 µmol/m²</span>).
+          </p>
+        </div>
+        <div class="bg-surface-alt rounded p-md">
+          <span class="block font-label text-label-sm text-status-published-text">Contoh wilayah bernilai rendah</span>
+          <p class="font-body text-body-md text-marron-fonce mt-xs">
+            Telukbetung Barat mencatat rata-rata sebesar <span class="font-mono font-semibold">17,0 µmol/m²</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- D. Jelajahi Wilayah Pilihanmu -->
+      <div class="bg-surface border border-border-neutral rounded-md p-lg">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-marron-fonce">Jelajahi Wilayah Pilihanmu</h3>
+        <div class="mt-sm flex flex-col gap-sm">
+          <input type="search" placeholder="Cari kecamatan..." class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md">
+          <a href="../eksplorasi-peta-mobile/EksplorasiPetaMobile.html" class="w-full py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg text-center">Buka di Peta</a>
+        </div>
+      </div>
+
+      <!-- E. Pahami Data -->
+      <div class="bg-surface-alt border border-border-neutral rounded-md p-lg">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-marron-fonce">Pahami Data yang Kamu Lihat</h3>
+        <p class="font-body text-body-md text-marron-fonce mt-xs">
+          Data menunjukkan kolom NO₂ troposferik dari pengamatan satelit, bukan pengukuran kualitas udara di permukaan.
+        </p>
+        <a href="#footer-mobile" class="inline-block mt-sm font-label text-label-sm text-bordeaux underline">Metode &amp; Sumber Data</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Mobile -->
+  <footer id="footer-mobile" class="bg-midnight-indigo text-on-secondary px-lg py-xl">
+    <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">ATMOSFERA LAMPUNG</p>
+    <p data-design-text-token="body-md" class="font-body text-body-md text-bordeaux-soft mt-xs">
+      Bandar Lampung &amp; Lampung Selatan (2021–2025) · Tim SI-08. Data menampilkan kolom NO₂ troposferik (µmol/m²).
+    </p>
+  </footer>
+
+
+
+</body></html>

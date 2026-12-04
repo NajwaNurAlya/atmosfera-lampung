@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Tentang Platform Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Navbar Mobile -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-border-neutral">
+    <div class="px-lg h-14 flex items-center justify-between gap-md">
+      <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-bordeaux">ATMOSFERA LAMPUNG</span>
+      </a>
+      <button type="button" aria-label="Buka menu navigasi" class="w-10 h-10 rounded flex items-center justify-center text-marron-fonce">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-lg py-xl flex flex-col gap-xl">
+    <!-- 1. Pengantar -->
+    <section>
+      <span class="font-label text-label-sm text-bordeaux uppercase">Tentang Platform</span>
+      <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-marron-fonce mt-xs">
+        Memahami lingkungan melalui data spasial.
+      </h1>
+      <p class="font-body text-body-md text-marron-fonce mt-sm">
+        ATMOSFERA LAMPUNG membantu menjelajahi sebaran dan perubahan kolom NO₂ troposferik serta konteks aktivitas di Bandar Lampung dan Lampung Selatan.
+      </p>
+    </section>
+
+    <!-- 2. Kegunaan & 3. Cakupan -->
+    <section class="bg-surface-alt border border-border-neutral rounded-lg p-lg space-y-md">
+      <h2 class="font-title text-title-md text-marron-fonce">Cakupan Data Awal</h2>
+      <div class="grid grid-cols-2 gap-sm">
+        <div class="bg-surface border border-border-neutral rounded p-md">
+          <span class="block font-mono text-mono-lg text-bordeaux">37</span>
+          <span class="font-label text-label-sm text-marron-fonce">Kecamatan</span>
+        </div>
+        <div class="bg-surface border border-border-neutral rounded p-md">
+          <span class="block font-mono text-mono-lg text-marron-fonce">2.220</span>
+          <span class="font-label text-label-sm text-marron-fonce">Pengamatan (60 bln)</span>
+        </div>
+      </div>
+      <ul class="space-y-xs font-body text-body-md text-marron-fonce">
+        <li>• Mengenali pola antarwilayah &amp; perubahan antarperiode.</li>
+        <li>• Menjelajahi konteks jalan, SPBU, industri, dan pelabuhan.</li>
+        <li>• Mendukung penentuan lokasi pemantauan lanjutan.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Asal Data & 5. Cara Membaca -->
+    <section class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+      <h2 class="font-title text-title-md text-marron-fonce">Asal Data</h2>
+      <ul class="space-y-xs font-body text-body-md text-text-secondary">
+        <li>• <strong>NO₂:</strong> Copernicus Sentinel-5P OFFL L3 (GEE)</li>
+        <li>• <strong>Batas:</strong> BIG · <strong>Jalan &amp; SPBU:</strong> OSM</li>
+        <li>• <strong>Industri:</strong> PALAPA · <strong>Pelabuhan:</strong> Digitasi mandiri</li>
+      </ul>
+      <p class="font-body text-label-sm text-text-secondary pt-xs border-t border-border-neutral">
+        Tanggal pembaruan &amp; lisensi: akan dilengkapi saat publikasi.
+      </p>
+    </section>
+
+    <section class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+      <h2 class="font-title text-title-md text-marron-fonce">Cara Membaca Data</h2>
+      <p class="font-body text-body-md text-text-secondary">
+        Data adalah kolom NO₂ troposferik satelit (µmol/m²), bukan pengukuran permukaan atau kategori kesehatan. Area 5 km menunjukkan kedekatan geografis, bukan bukti dampak emisi.
+      </p>
+    </section>
+
+    <!-- 6. Metode & Kualitas Data (Accordion) -->
+    <section class="space-y-sm">
+      <h2 class="font-title text-title-md text-marron-fonce">Metode &amp; Kualitas Data</h2>
+      <details class="bg-surface border border-border-neutral rounded-md p-md">
+        <summary class="font-label text-label-lg text-marron-fonce cursor-pointer">Area sekitar pelabuhan (20 vs 12)</summary>
+        <p class="font-body text-body-md text-text-secondary mt-xs">20 kecamatan bersinggungan dengan buffer 5 km; 12 kecamatan memiliki centroid di dalam buffer.</p>
+      </details>
+      <details class="bg-surface border border-border-neutral rounded-md p-md">
+        <summary class="font-label text-label-lg text-marron-fonce cursor-pointer">Pemeriksaan &amp; keterbatasan</summary>
+        <p class="font-body text-body-md text-text-secondary mt-xs">Nilai negatif Penengahan Jan 2021 (−1,98 µmol/m²) dipertahankan; geometri pesisir perlu cek citra.</p>
+      </details>
+    </section>
+
+    <!-- 7. Pembaruan & 8. Penutup -->
+    <section class="bg-bordeaux-soft border border-bordeaux rounded-lg p-lg space-y-sm">
+      <h2 class="font-title text-title-md text-bordeaux">Pembaruan &amp; Eksplorasi</h2>
+      <p class="font-body text-body-md text-marron-fonce">
+        Data baru muncul setelah diperiksa dan dipublikasikan pengelola, bukan otomatis real-time.
+      </p>
+      <div class="flex flex-col gap-sm pt-xs">
+        <a href="../eksplorasi-peta-mobile/EksplorasiPetaMobile.html" class="w-full py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg text-center">Jelajahi Peta</a>
+        <a href="../tren-data-mobile/TrenDataMobile.html" class="w-full py-sm rounded bg-surface border border-bordeaux text-bordeaux font-label text-label-lg text-center">Lihat Tren &amp; Data</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-midnight-indigo text-on-secondary px-lg py-xl">
+    <p class="font-title text-title-md text-on-secondary">ATMOSFERA LAMPUNG</p>
+    <p class="font-body text-body-md text-bordeaux-soft mt-xs">Bandar Lampung &amp; Lampung Selatan (2021–2025) · Tim SI-08.</p>
+  </footer>
+
+
+
+</body></html>
