@@ -50,6 +50,17 @@
             </nav>
 
             <div class="flex items-center gap-2">
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-bordeaux-soft border border-decanting text-bordeaux font-label text-[12px] font-semibold hover:bg-surface-alt transition-colors">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Panel Admin</span>
+                    </a>
+                @else
+                    <a href="{{ route('admin.login') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-text-secondary hover:bg-surface-alt hover:text-bordeaux transition-colors font-label text-[12px] font-semibold">
+                        <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Masuk Admin</span>
+                    </a>
+                @endauth
 
                 <button type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
@@ -68,7 +79,11 @@
             <a href="{{ route('trends') }}" class="block px-3 py-2 rounded font-label text-[14px] font-semibold {{ request()->routeIs('trends') ? 'bg-bordeaux-soft text-bordeaux' : 'text-marron-fonce hover:bg-surface-alt' }}">Tren &amp; Data</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded font-label text-[14px] font-semibold {{ request()->routeIs('about') ? 'bg-bordeaux-soft text-bordeaux' : 'text-marron-fonce hover:bg-surface-alt' }}">Tentang Platform</a>
             <div class="pt-2 border-t border-border-neutral">
-
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 px-3 py-2 rounded font-label text-[13px] font-semibold text-bordeaux bg-bordeaux-soft">Panel Admin</a>
+                @else
+                    <a href="{{ route('admin.login') }}" class="flex items-center gap-2 px-3 py-2 rounded font-label text-[13px] font-semibold text-text-secondary hover:bg-surface-alt">Masuk Admin</a>
+                @endauth
             </div>
         </div>
     </header>

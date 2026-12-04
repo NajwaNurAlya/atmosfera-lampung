@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Admin: Detail Periode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sidebar Midnight Indigo -->
+  <aside class="w-64 shrink-0 bg-midnight-indigo text-on-secondary flex flex-col justify-between min-h-[1024px] p-lg" aria-label="Navigasi Admin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="space-y-xl">
+      <div class="flex items-center gap-sm px-sm">
+        <span class="w-8 h-8 rounded bg-bordeaux text-on-primary flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i></span>
+        <div>
+          <span class="block font-title text-title-md text-on-secondary leading-tight">ATMOSFERA</span>
+          <span class="block font-mono text-mono-sm text-bordeaux-soft">Panel Pengelola</span>
+        </div>
+      </div>
+      <nav class="space-y-xs">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg"><i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i><span>Ringkasan</span></a>
+        <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-bordeaux-hover text-on-secondary font-label text-label-lg"><i data-lucide="database" class="w-4 h-4" aria-hidden="true"></i><span>Data NO₂</span></a>
+        <a href="#data-spasial" class="flex items-center justify-between px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg"><span class="flex items-center gap-md"><i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i><span>Data Spasial</span></span><span class="font-mono text-mono-sm text-bordeaux-soft">Tetap</span></a>
+        <a href="../admin-riwayat-desktop/AdminRiwayatDesktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg"><i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i><span>Riwayat</span></a>
+      </nav>
+    </div>
+    <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-sm"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i><span>Kembali ke Data NO₂</span></a>
+  </aside>
+
+  <main class="flex-1 p-2xl space-y-xl max-w-[1160px]">
+    <!-- Header Detail -->
+    <header class="flex flex-wrap items-start justify-between gap-lg pb-lg border-b border-border-neutral">
+      <div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="font-label text-label-sm text-bordeaux uppercase tracking-wider">Detail Periode</span>
+          <span class="px-sm py-xs rounded-full bg-surface-alt border border-border-neutral font-label text-label-sm text-marron-fonce">Observasi</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-status-published-text" aria-hidden="true"></i>
+            Dipublikasikan · Ada revisi draft
+          </span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-marron-fonce mt-xs">Desember 2025 (<span class="font-mono">2025-12</span>)</h1>
+        <p class="font-body text-body-md text-text-secondary">Versi publik tetap tayang di portal sementara draft revisi sedang disiapkan.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-sm">
+        <a href="../admin-edit-data-desktop/AdminEditDataDesktop.html" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg hover:bg-bordeaux-hover">
+          <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i><span>Edit Data</span>
+        </a>
+        <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border-neutral bg-surface text-marron-fonce hover:bg-surface-alt font-label text-label-sm">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i><span>Unduh CSV</span>
+        </button>
+        <button type="button" class="px-md py-sm rounded border border-border-neutral bg-surface text-marron-fonce hover:bg-surface-alt font-label text-label-sm">Tarik dari Publik</button>
+        <a href="../admin-hapus-konfirmasi-desktop/AdminHapusKonfirmasiDesktop.html" class="px-md py-sm rounded border border-bordeaux/40 text-status-error-text hover:bg-status-error-bg font-label text-label-sm">Hapus Periode</a>
+      </div>
+    </header>
+
+    <!-- Metadata Periode -->
+    <section class="bg-surface border border-border-neutral rounded-lg p-xl grid grid-cols-2 md:grid-cols-5 gap-lg">
+      <div>
+        <span class="block font-label text-label-sm text-text-secondary">Tahun &amp; Bulan</span>
+        <span class="font-mono text-title-md font-semibold text-marron-fonce">2025-12</span>
+      </div>
+      <div>
+        <span class="block font-label text-label-sm text-text-secondary">Cakupan Kecamatan</span>
+        <span class="font-mono text-title-md font-semibold text-marron-fonce">37 / 37</span>
+      </div>
+      <div>
+        <span class="block font-label text-label-sm text-text-secondary">Satuan</span>
+        <span class="font-mono text-title-md text-marron-fonce">µmol/m²</span>
+      </div>
+      <div>
+        <span class="block font-label text-label-sm text-text-secondary">Sumber</span>
+        <span class="font-body text-body-md text-marron-fonce">Sentinel-5P OFFL L3</span>
+      </div>
+      <div>
+        <span class="block font-label text-label-sm text-text-secondary">Pembaruan Terakhir</span>
+        <span class="font-mono text-label-sm text-text-secondary">Contoh desain</span>
+      </div>
+      <div class="col-span-2 md:col-span-5 pt-sm border-t border-border-neutral">
+        <span class="font-label text-label-sm text-text-secondary">Catatan:</span>
+        <span class="font-body text-body-md text-marron-fonce ml-xs">Data observasi bulanan akhir tahun 2025. Terdapat 2 baris koreksi pada draft revisi yang belum dipublikasikan.</span>
+      </div>
+    </section>
+
+    <!-- Tabel Nilai per Kecamatan + Pratinjau Peta & Riwayat Ringkas -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Tabel Nilai (7 kolom) -->
+      <div class="lg:col-span-7 bg-surface border border-border-neutral rounded-lg shadow-sm overflow-hidden">
+        <div class="px-lg py-md bg-surface-alt border-b border-border-neutral flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-md text-marron-fonce">Nilai NO₂ per Kecamatan</h2>
+          <div class="relative w-56">
+            <span class="absolute inset-y-0 left-0 pl-sm flex items-center text-text-secondary pointer-events-none"><i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i></span>
+            <input type="search" placeholder="Cari kecamatan..." class="w-full pl-2xl pr-sm py-xs rounded bg-surface border border-border-neutral text-body-md">
+          </div>
+        </div>
+        <table class="w-full text-left border-collapse text-body-md">
+          <thead class="bg-surface-alt border-b border-border-neutral font-label text-label-sm text-marron-fonce">
+            <tr>
+              <th class="px-md py-sm">Kode</th>
+              <th class="px-md py-sm">Kecamatan</th>
+              <th class="px-md py-sm">Kabupaten / Kota</th>
+              <th class="px-md py-sm">Nilai (µmol/m²)</th>
+              <th class="px-md py-sm text-right">Aksi Baris</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-neutral">
+            <tr>
+              <td class="px-md py-sm font-mono text-mono-sm">18.01.14</td>
+              <td class="px-md py-sm font-semibold">Bakauheni</td>
+              <td class="px-md py-sm text-text-secondary">Kab. Lampung Selatan</td>
+              <td class="px-md py-sm font-mono font-semibold text-bordeaux">38,2</td>
+              <td class="px-md py-sm text-right space-x-xs whitespace-nowrap">
+                <a href="../admin-edit-data-desktop/AdminEditDataDesktop.html" class="font-label text-label-sm text-bordeaux hover:underline">Edit</a>
+                <a href="../admin-hapus-konfirmasi-desktop/AdminHapusKonfirmasiDesktop.html" class="font-label text-label-sm text-status-error-text hover:underline">Hapus</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-md py-sm font-mono text-mono-sm">18.01.16</td>
+              <td class="px-md py-sm font-semibold">Raja Basa</td>
+              <td class="px-md py-sm text-text-secondary">Kab. Lampung Selatan</td>
+              <td class="px-md py-sm font-mono font-semibold">24,6</td>
+              <td class="px-md py-sm text-right space-x-xs whitespace-nowrap">
+                <a href="../admin-edit-data-desktop/AdminEditDataDesktop.html" class="font-label text-label-sm text-bordeaux hover:underline">Edit</a>
+                <a href="../admin-hapus-konfirmasi-desktop/AdminHapusKonfirmasiDesktop.html" class="font-label text-label-sm text-status-error-text hover:underline">Hapus</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-md py-sm font-mono text-mono-sm">18.71.13</td>
+              <td class="px-md py-sm font-semibold">Rajabasa</td>
+              <td class="px-md py-sm text-text-secondary">Kota Bandar Lampung</td>
+              <td class="px-md py-sm font-mono font-semibold">19,8</td>
+              <td class="px-md py-sm text-right space-x-xs whitespace-nowrap">
+                <a href="../admin-edit-data-desktop/AdminEditDataDesktop.html" class="font-label text-label-sm text-bordeaux hover:underline">Edit</a>
+                <a href="../admin-hapus-konfirmasi-desktop/AdminHapusKonfirmasiDesktop.html" class="font-label text-label-sm text-status-error-text hover:underline">Hapus</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-md py-sm font-mono text-mono-sm">18.71.08</td>
+              <td class="px-md py-sm font-semibold">Telukbetung Barat</td>
+              <td class="px-md py-sm text-text-secondary">Kota Bandar Lampung</td>
+              <td class="px-md py-sm font-mono font-semibold">15,4</td>
+              <td class="px-md py-sm text-right space-x-xs whitespace-nowrap">
+                <a href="../admin-edit-data-desktop/AdminEditDataDesktop.html" class="font-label text-label-sm text-bordeaux hover:underline">Edit</a>
+                <a href="../admin-hapus-konfirmasi-desktop/AdminHapusKonfirmasiDesktop.html" class="font-label text-label-sm text-status-error-text hover:underline">Hapus</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Kanan: Pratinjau Peta + Riwayat Perubahan Ringkas (5 kolom) -->
+      <div class="lg:col-span-5 space-y-lg">
+        <div class="bg-surface border border-border-neutral rounded-lg overflow-hidden">
+          <div class="px-lg py-sm border-b border-border-neutral flex items-center justify-between">
+            <span class="font-label text-label-sm text-marron-fonce">Pratinjau Peta · 2025-12</span>
+            <span class="font-mono text-mono-sm text-text-secondary">Versi Publik</span>
+          </div>
+          <div class="h-44 bg-surface-alt">
+            <svg viewBox="0 0 390 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+              <rect width="390" height="180" fill="#E3EDF0"></rect>
+              <path d="M0,0 L390,0 L390,115 C355,145 320,162 285,155 C240,145 200,130 150,138 C100,145 50,125 0,110 Z" fill="#F5F2EB" stroke="#CFC7BC"></path>
+              <g fill-opacity="0.82" stroke="#FFFFFF">
+                <path d="M80,55 L140,45 L150,85 L90,95 Z" fill="#FB923C"></path>
+                <path d="M140,45 L215,40 L220,85 L150,85 Z" fill="#FEF08A"></path>
+                <path d="M215,40 L295,50 L305,100 L220,85 Z" fill="#FB923C"></path>
+                <path d="M280,100 L340,95 L325,148 L275,140 Z" fill="#7F1D1D"></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-marron-fonce">Riwayat Perubahan Periode</h3>
+            <a href="../admin-riwayat-desktop/AdminRiwayatDesktop.html" class="font-label text-label-sm text-bordeaux hover:underline">Lihat semua →</a>
+          </div>
+          <div class="divide-y divide-border-neutral text-label-sm">
+            <div class="py-xs">
+              <p class="font-semibold text-marron-fonce">Simpan draft revisi (Contoh desain)</p>
+              <p class="text-text-secondary">Admin A · Mengubah 2 nilai kecamatan · Belum dipublikasikan</p>
+            </div>
+            <div class="py-xs">
+              <p class="font-semibold text-marron-fonce">Publikasi awal</p>
+              <p class="text-text-secondary">Dataset awal 37 kecamatan · Sentinel-5P OFFL L3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const p = new URLSearchParams(window.location.search).get('periode') || '2025-12';
+      const pubMap = JSON.parse(sessionStorage.getItem('atmosfera_published_periods') || '{}');
+      const mapInfo = {
+        '2026-02': { title: 'Februari 2026', jenis: 'SIMULASI', sumber: 'Data SIMULASI uji alur', status: (pubMap['2026-02'] && pubMap['2026-02'].status) || 'Draft' },
+        '2025-12': { title: 'Desember 2025', jenis: 'Observasi', sumber: 'Sentinel-5P OFFL L3', status: (pubMap['2025-12'] && pubMap['2025-12'].status) || 'Dipublikasikan · Ada revisi draft' },
+        '2021-01': { title: 'Januari 2021', jenis: 'Observasi', sumber: 'Sentinel-5P OFFL L3', status: 'Dipublikasikan' }
+      }[p];
+      if (!mapInfo) return;
+      const h1 = document.querySelector('h1');
+      if (h1) h1.innerHTML = mapInfo.title + ' (<span class="font-mono">' + p + '</span>)';
+      const mapTitle = document.querySelector('span.font-label.text-label-sm.text-marron-fonce');
+      if (mapTitle && mapTitle.textContent.includes('Pratinjau Peta')) {
+        mapTitle.textContent = 'Pratinjau Peta · ' + p;
+      }
+      const editLink = document.querySelector('a[href*="AdminEditDataDesktop.html"]');
+      if (editLink) editLink.href = '../admin-edit-data-desktop/AdminEditDataDesktop.html?periode=' + encodeURIComponent(p);
+      if (mapInfo.jenis === 'SIMULASI') {
+        const badges = document.querySelectorAll('header span.rounded-full');
+        if (badges[0]) {
+          badges[0].textContent = 'SIMULASI';
+          badges[0].className = 'px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm';
+        }
+        if (badges[1]) {
+          badges[1].textContent = mapInfo.status;
+          badges[1].className = mapInfo.status === 'Dipublikasikan'
+            ? 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-published-bg border border-status-published-border text-status-published-text font-label text-label-sm'
+            : 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-alt border border-border-neutral text-marron-fonce font-label text-label-sm';
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>

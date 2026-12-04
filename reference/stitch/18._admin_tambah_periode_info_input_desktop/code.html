@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Admin: Tambah Periode (Informasi &amp; Input)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sidebar Midnight Indigo -->
+  <aside class="w-64 shrink-0 bg-midnight-indigo text-on-secondary flex flex-col justify-between min-h-[1024px] p-lg" aria-label="Navigasi Admin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="space-y-xl">
+      <div class="flex items-center gap-sm px-sm">
+        <span class="w-8 h-8 rounded bg-bordeaux text-on-primary flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div>
+          <span class="block font-title text-title-md text-on-secondary leading-tight">ATMOSFERA</span>
+          <span class="block font-mono text-mono-sm text-bordeaux-soft">Panel Pengelola</span>
+        </div>
+      </div>
+      <nav class="space-y-xs">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i><span>Ringkasan</span>
+        </a>
+        <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-bordeaux-hover text-on-secondary font-label text-label-lg">
+          <i data-lucide="database" class="w-4 h-4" aria-hidden="true"></i><span>Data NO₂</span>
+        </a>
+        <a href="#data-spasial" class="flex items-center justify-between px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <span class="flex items-center gap-md"><i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i><span>Data Spasial</span></span>
+          <span class="font-mono text-mono-sm text-bordeaux-soft">Tetap</span>
+        </a>
+        <a href="#riwayat" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-lg">
+          <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i><span>Riwayat</span>
+        </a>
+      </nav>
+    </div>
+    <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" class="flex items-center gap-md px-md py-sm rounded text-bordeaux-soft hover:bg-bordeaux-hover/60 font-label text-label-sm">
+      <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i><span>Kembali ke Data NO₂</span>
+    </a>
+  </aside>
+
+  <!-- Area Kerja -->
+  <main class="flex-1 p-2xl space-y-xl max-w-[1100px]">
+    <!-- Header & Stepper 4 Tahap -->
+    <header class="space-y-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <span class="font-label text-label-sm text-bordeaux uppercase tracking-wider">Alur Tambah Periode</span>
+          <h1 class="font-headline text-headline-lg text-marron-fonce mt-xs">Informasi Periode &amp; Input Data</h1>
+        </div>
+        <!-- Unsaved Changes Guard -->
+        <div role="status" class="px-md py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm inline-flex items-center gap-xs">
+          <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Perubahan belum disimpan — konfirmasi jika keluar</span>
+        </div>
+      </div>
+
+      <ol class="grid grid-cols-4 gap-sm bg-surface border border-border-neutral rounded-lg p-md">
+        <li class="flex items-center gap-sm px-md py-xs rounded bg-bordeaux-soft text-bordeaux font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-bordeaux text-on-primary flex items-center justify-center font-mono text-mono-sm">1</span>
+          <span>Informasi Periode</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs rounded bg-bordeaux-soft text-bordeaux font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-bordeaux text-on-primary flex items-center justify-center font-mono text-mono-sm">2</span>
+          <span>Input Data</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs text-marron-fonce font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-surface-alt border border-border-neutral flex items-center justify-center font-mono text-mono-sm">3</span>
+          <span>Validasi</span>
+        </li>
+        <li class="flex items-center gap-sm px-md py-xs text-marron-fonce font-label text-label-sm">
+          <span class="w-6 h-6 rounded-full bg-surface-alt border border-border-neutral flex items-center justify-center font-mono text-mono-sm">4</span>
+          <span>Pratinjau &amp; Publikasi</span>
+        </li>
+      </ol>
+    </header>
+
+    <!-- Langkah 1: Informasi Periode -->
+    <section class="bg-surface border border-border-neutral rounded-lg p-xl space-y-lg shadow-sm">
+      <h2 class="font-title text-title-lg text-marron-fonce border-b border-border-neutral pb-sm">1. Informasi Periode</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+        <div>
+          <label for="in-tahun" class="block font-label text-label-sm text-marron-fonce mb-xs">Tahun</label>
+          <select id="in-tahun" class="w-full px-md py-sm rounded bg-surface border border-border-neutral font-mono text-mono-sm">
+            <option selected>2026</option>
+            <option>2025</option>
+          </select>
+        </div>
+        <div>
+          <label for="in-bulan" class="block font-label text-label-sm text-marron-fonce mb-xs">Bulan</label>
+          <select id="in-bulan" class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md">
+            <option selected>02 · Februari</option>
+            <option>01 · Januari</option>
+          </select>
+        </div>
+        <div>
+          <label for="in-jenis" class="block font-label text-label-sm text-marron-fonce mb-xs">Jenis Data</label>
+          <select id="in-jenis" class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md">
+            <option selected>SIMULASI (Demonstrasi)</option>
+            <option>Observasi</option>
+          </select>
+        </div>
+        <div>
+          <label for="in-satuan" class="block font-label text-label-sm text-marron-fonce mb-xs">Satuan Input</label>
+          <select id="in-satuan" class="w-full px-md py-sm rounded bg-surface border border-border-neutral font-mono text-mono-sm">
+            <option selected>µmol/m²</option>
+            <option>mol/m² (dikonversi ke µmol/m²)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <div>
+          <label for="in-sumber" class="block font-label text-label-sm text-marron-fonce mb-xs">Sumber Data</label>
+          <input id="in-sumber" type="text" value="Data SIMULASI uji alur (bukan pengamatan satelit nyata)" class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md">
+        </div>
+        <div>
+          <label for="in-catatan" class="block font-label text-label-sm text-marron-fonce mb-xs">Catatan Pengelola</label>
+          <input id="in-catatan" type="text" placeholder="Catatan opsional pemeriksaan..." class="w-full px-md py-sm rounded bg-surface border border-border-neutral text-body-md">
+        </div>
+      </div>
+    </section>
+
+    <!-- Langkah 2: Input Data (Unggah CSV atau Input Manual, Tanpa Unggah Geometri) -->
+    <section class="bg-surface border border-border-neutral rounded-lg p-xl space-y-lg shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-md border-b border-border-neutral pb-sm">
+        <div>
+          <h2 class="font-title text-title-lg text-marron-fonce">2. Input Data Nilai NO₂</h2>
+          <p class="font-body text-body-md text-text-secondary">Geometri 37 kecamatan sudah tersimpan di sistem — cukup unggah kode kecamatan dan nilai NO₂.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-bordeaux text-bordeaux font-label text-label-sm hover:bg-bordeaux-soft">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Unduh Template CSV</span>
+        </button>
+      </div>
+
+      <!-- Unggah CSV + State Mengunggah -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+        <div class="space-y-md">
+          <div class="border-2 border-dashed border-border-neutral rounded-lg p-xl text-center bg-surface-alt space-y-sm">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-bordeaux mx-auto" aria-hidden="true"></i>
+            <p class="font-label text-label-lg text-marron-fonce">Unggah berkas CSV periode 2026-02</p>
+            <p class="font-body text-label-sm text-marron-fonce">Kolom wajib: <span class="font-mono text-marron-fonce">kode_kecamatan, nilai_no2</span></p>
+            <button type="button" class="px-lg py-sm rounded bg-surface border border-border-neutral font-label text-label-sm text-marron-fonce hover:border-bordeaux">Pilih Berkas CSV</button>
+          </div>
+
+          <!-- State Mengunggah (Varian Terlihat) -->
+          <div class="border border-border-neutral rounded-md p-md bg-surface space-y-xs" aria-busy="true">
+            <div class="flex items-center justify-between text-label-sm">
+              <span class="font-label text-bordeaux inline-flex items-center gap-xs">
+                <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i>
+                State Mengunggah: no2_2026_02_simulasi.csv
+              </span>
+              <span class="font-mono text-marron-fonce">75%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-alt overflow-hidden">
+              <div class="h-full bg-bordeaux w-3/4 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternatif Input Tabel Manual (Nama kecamatan otomatis dari kode) -->
+        <div class="border border-border-neutral rounded-lg overflow-hidden">
+          <div class="px-md py-sm bg-surface-alt border-b border-border-neutral flex items-center justify-between">
+            <span class="font-label text-label-sm text-marron-fonce">Alternatif Input Manual</span>
+            <span class="font-body text-label-sm text-marron-fonce">Nama kecamatan diisi otomatis dari kode</span>
+          </div>
+          <table class="w-full text-left border-collapse text-body-md">
+            <thead class="bg-surface border-b border-border-neutral font-label text-label-sm text-text-secondary">
+              <tr>
+                <th class="px-md py-sm">Kode Kecamatan</th>
+                <th class="px-md py-sm">Nama Wilayah (Otomatis)</th>
+                <th class="px-md py-sm">Nilai NO₂</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-neutral">
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm">18.01.14</td>
+                <td class="px-md py-sm text-marron-fonce">Bakauheni (Kab. Lampung Selatan)</td>
+                <td class="px-md py-sm"><input type="text" value="39,4" aria-label="Nilai Bakauheni" class="w-24 px-sm py-xs rounded border border-border-neutral font-mono text-mono-sm"></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm">18.01.16</td>
+                <td class="px-md py-sm text-marron-fonce">Raja Basa (Kab. Lampung Selatan)</td>
+                <td class="px-md py-sm"><input type="text" value="26,8" aria-label="Nilai Raja Basa" class="w-24 px-sm py-xs rounded border border-border-neutral font-mono text-mono-sm"></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm">18.71.13</td>
+                <td class="px-md py-sm text-marron-fonce">Rajabasa (Kota Bandar Lampung)</td>
+                <td class="px-md py-sm"><input type="text" value="21,5" aria-label="Nilai Rajabasa" class="w-24 px-sm py-xs rounded border border-border-neutral font-mono text-mono-sm"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aksi Langkah -->
+      <div class="pt-md border-t border-border-neutral flex items-center justify-between">
+        <a href="../admin-data-no2-desktop/AdminDataNo2Desktop.html" class="px-lg py-sm rounded border border-border-neutral text-marron-fonce font-label text-label-lg hover:bg-surface-alt">Batal</a>
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="saveDraftState()" class="px-lg py-sm rounded border border-bordeaux text-bordeaux font-label text-label-lg hover:bg-bordeaux-soft">Simpan Draft</button>
+          <a id="btn-to-validasi" href="../admin-validasi-desktop/AdminValidasiDesktop.html?periode=2026-02&amp;jenis=SIMULASI&amp;flow=tambah" onclick="persistTambahState()" class="px-xl py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg hover:bg-bordeaux-hover">Lanjut ke Validasi →</a>
+        </div>
+      </div>
+      <div id="draft-toast" role="status" class="hidden bg-status-published-bg border border-status-published-border text-status-published-text rounded-md px-md py-sm font-label text-label-sm">
+        Draft periode <span id="toast-periode" class="font-mono">2026-02</span> (<span id="toast-jenis">SIMULASI</span>) tersimpan di sesi prototype.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const KEY = 'atmosfera_tambah_state';
+      const elTahun = document.getElementById('in-tahun');
+      const elBulan = document.getElementById('in-bulan');
+      const elJenis = document.getElementById('in-jenis');
+      const elSatuan = document.getElementById('in-satuan');
+      const elSumber = document.getElementById('in-sumber');
+      const elCatatan = document.getElementById('in-catatan');
+      const btnNext = document.getElementById('btn-to-validasi');
+
+      function getPeriodeCode() {
+        const thn = elTahun.value.trim();
+        const bln = elBulan.value.slice(0, 2);
+        return thn + '-' + bln;
+      }
+      function getJenisCode() {
+        return elJenis.value.includes('SIMULASI') ? 'SIMULASI' : 'Observasi';
+      }
+      function syncLabels() {
+        const p = getPeriodeCode();
+        const j = getJenisCode();
+        const csvLabel = document.querySelector('p.font-label.text-label-lg.text-marron-fonce');
+        if (csvLabel && csvLabel.textContent.includes('Unggah berkas CSV')) {
+          csvLabel.textContent = 'Unggah berkas CSV periode ' + p;
+        }
+        const fileNameEl = document.querySelector('[aria-busy="true"] span.font-label');
+        if (fileNameEl) {
+          fileNameEl.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i> State Mengunggah: no2_' + p.replace('-', '_') + '_' + j.toLowerCase() + '.csv';
+          if (window.lucide) lucide.createIcons();
+        }
+        btnNext.href = '../admin-validasi-desktop/AdminValidasiDesktop.html?periode=' + encodeURIComponent(p) + '&jenis=' + encodeURIComponent(j) + '&flow=tambah';
+      }
+
+      window.persistTambahState = function () {
+        const prev = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+        const nextPeriode = getPeriodeCode();
+        const nextJenis = getJenisCode();
+        const changed = (prev.periode && prev.periode !== nextPeriode) || (prev.jenis && prev.jenis !== nextJenis);
+        sessionStorage.setItem(KEY, JSON.stringify({
+          tahun: elTahun.value,
+          bulan: elBulan.value,
+          periode: nextPeriode,
+          jenis: nextJenis,
+          satuan: elSatuan.value,
+          sumber: elSumber.value,
+          catatan: elCatatan.value,
+          validated: changed ? false : Boolean(prev.validated)
+        }));
+      };
+
+      window.saveDraftState = function () {
+        window.persistTambahState();
+        document.getElementById('toast-periode').textContent = getPeriodeCode();
+        document.getElementById('toast-jenis').textContent = getJenisCode();
+        document.getElementById('draft-toast').classList.remove('hidden');
+      };
+
+      // Restore if returning from validation
+      const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (saved) {
+        if (saved.tahun) elTahun.value = saved.tahun;
+        if (saved.bulan) elBulan.value = saved.bulan;
+        if (saved.jenis) elJenis.value = saved.jenis === 'SIMULASI' ? 'SIMULASI (Demonstrasi)' : 'Observasi';
+        if (saved.satuan) elSatuan.value = saved.satuan;
+        if (saved.sumber) elSumber.value = saved.sumber;
+        if (saved.catatan !== undefined) elCatatan.value = saved.catatan;
+      }
+      [elTahun, elBulan, elJenis].forEach(el => el.addEventListener('change', () => {
+        syncLabels();
+        window.persistTambahState();
+      }));
+      syncLabels();
+    })();
+  </script>
+
+
+</body></html>

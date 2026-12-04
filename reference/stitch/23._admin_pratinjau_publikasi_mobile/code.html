@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Admin: Pratinjau &amp; Publikasi Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-midnight-indigo text-on-secondary px-lg h-14 flex items-center justify-between">
+    <div class="flex items-center gap-sm">
+      <a href="../admin-validasi-mobile/AdminValidasiMobile.html" aria-label="Kembali" class="w-9 h-9 rounded flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <span class="font-title text-title-md text-on-secondary">Pratinjau &amp; Publikasi</span>
+    </div>
+    <span class="font-mono text-mono-sm text-bordeaux-soft">Langkah 4 / 4</span>
+  </header>
+
+  <main class="flex-1 px-lg py-xl space-y-lg">
+    <div id="mp-sim-banner" class="bg-midnight-indigo text-on-secondary rounded-lg p-md space-y-xs">
+      <span class="px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI</span>
+      <p class="font-body text-label-sm">Data tahun 2026 hanya untuk demonstrasi alur, bukan pengamatan satelit nyata.</p>
+    </div>
+
+    <!-- STATE A: Pratinjau siap diperiksa -->
+    <section id="mp-state-preview" class="space-y-lg">
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg space-y-sm">
+        <div class="flex items-center justify-between">
+          <span id="mp-periode" class="font-mono text-title-md font-semibold">2026-02</span>
+          <span id="mp-jenis" class="px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI</span>
+        </div>
+        <p class="font-mono text-label-sm text-text-secondary">37 / 37 kec. · µmol/m² · 0 kesalahan</p>
+        <div class="divide-y divide-border-neutral text-body-md">
+          <div class="py-xs flex justify-between"><span>Bakauheni</span><span id="mp-r1" class="font-mono font-semibold text-bordeaux">39,4</span></div>
+          <div class="py-xs flex justify-between"><span>Raja Basa (Lampung Selatan)</span><span id="mp-r2" class="font-mono font-semibold">26,8</span></div>
+          <div class="py-xs flex justify-between"><span>Rajabasa (Bandar Lampung)</span><span id="mp-r3" class="font-mono font-semibold">21,5</span></div>
+        </div>
+      </div>
+
+      <div class="space-y-sm">
+        <button id="mp-btn-pub" type="button" onclick="setMobilePubState(&#39;confirm&#39;)" class="w-full py-md rounded bg-bordeaux text-on-primary font-label text-label-lg">Publikasikan</button>
+        <button type="button" onclick="document.getElementById(&#39;mp-draft-toast&#39;).classList.remove(&#39;hidden&#39;)" class="w-full py-sm rounded border border-border-neutral bg-surface text-marron-fonce font-label text-label-lg">Simpan Draft</button>
+      </div>
+      <div id="mp-draft-toast" role="status" class="hidden bg-status-published-bg border border-status-published-border rounded-lg p-md font-label text-label-sm text-status-published-text">
+        Draft tersimpan tanpa memublikasikan ke portal publik.
+      </div>
+    </section>
+
+    <!-- STATE B: Konfirmasi Publikasi (Modal Mobile) -->
+    <div id="mp-state-confirm" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-midnight-indigo/60 flex items-end sm:items-center justify-center p-lg">
+      <div class="bg-surface border border-border-neutral rounded-lg w-full max-w-sm p-lg space-y-md shadow-lg">
+        <h2 id="mp-confirm-title" class="font-title text-title-lg text-marron-fonce">Publikasikan Periode Februari 2026?</h2>
+        <p id="mp-confirm-desc" class="font-body text-label-sm text-marron-fonce">
+          Periode 2026-02 (SIMULASI, 37/37 kecamatan) akan terlihat di portal publik dan tetap terpisah dari observasi secara default.
+        </p>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="setMobilePubState(&#39;preview&#39;)" class="py-sm rounded border border-border-neutral bg-surface text-marron-fonce font-label text-label-lg">Batal</button>
+          <button type="button" onclick="startMobilePub(true)" class="py-sm rounded bg-bordeaux text-on-primary font-label text-label-lg">Ya, Publikasikan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE C: Sedang Memublikasikan -->
+    <section id="mp-state-loading" aria-busy="true" class="hidden bg-surface border border-border-neutral rounded-lg p-xl text-center space-y-md">
+      <i data-lucide="loader-2" class="w-7 h-7 text-bordeaux animate-spin mx-auto" aria-hidden="true"></i>
+      <h2 class="font-title text-title-md text-marron-fonce">Sedang memublikasikan data...</h2>
+      <p class="font-body text-label-sm text-text-secondary">Pengiriman ulang dinonaktifkan sementara.</p>
+      <button type="button" onclick="setMobilePubState(&#39;error&#39;)" class="px-md py-xs rounded border border-status-error-border text-status-error-text font-label text-label-sm">Simulasikan Gagal</button>
+    </section>
+
+    <!-- STATE D: Publikasi Berhasil -->
+    <div id="mp-state-success" role="status" class="hidden bg-status-published-bg border border-status-published-border rounded-lg p-lg space-y-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <p id="mp-success-msg" class="font-title text-title-md text-status-published-text">Data Februari 2026 berhasil dipublikasikan.</p>
+        <span id="mp-success-badge" class="px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm shrink-0">SIMULASI</span>
+      </div>
+      <div class="flex flex-col gap-xs pt-xs">
+        <a id="mp-map-link" href="../eksplorasi-peta-mobile/EksplorasiPetaMobile.html?periode=2026-02&amp;mode=SIMULASI" class="w-full py-sm rounded bg-bordeaux text-on-primary font-label text-label-sm text-center">Lihat di Peta</a>
+        <a href="../admin-data-no2-mobile/AdminDataNo2Mobile.html" class="w-full py-sm rounded bg-surface border border-border-neutral text-marron-fonce font-label text-label-sm text-center">Kembali ke Data NO₂</a>
+      </div>
+    </div>
+
+    <!-- STATE E: Publikasi Gagal -->
+    <div id="mp-state-error" role="alert" class="hidden bg-status-error-bg border border-status-error-border rounded-lg p-lg space-y-sm">
+      <h2 class="font-title text-title-md text-status-error-text">Publikasi gagal dijalankan</h2>
+      <p class="font-body text-label-sm text-status-error-text">Koneksi terputus saat memublikasikan. Input dan draft tetap tersimpan.</p>
+      <div class="grid grid-cols-2 gap-sm pt-xs">
+        <button type="button" onclick="setMobilePubState(&#39;preview&#39;)" class="py-sm rounded border border-border-neutral bg-surface text-marron-fonce font-label text-label-sm">Pratinjau</button>
+        <button type="button" onclick="startMobilePub(true)" class="py-sm rounded bg-destructive text-on-destructive font-label text-label-sm">Coba Lagi</button>
+      </div>
+    </div>
+
+    <!-- Pengalih State Prototype Mobile -->
+    <div class="pt-md border-t border-border-neutral flex flex-wrap gap-xs text-label-sm">
+      <button type="button" onclick="setMobilePubState(&#39;preview&#39;)" class="px-sm py-xs rounded border border-border-neutral bg-surface">A. Pratinjau</button>
+      <button type="button" onclick="setMobilePubState(&#39;confirm&#39;)" class="px-sm py-xs rounded border border-border-neutral bg-surface">B. Konfirmasi</button>
+      <button type="button" onclick="setMobilePubState(&#39;loading&#39;)" class="px-sm py-xs rounded border border-border-neutral bg-surface">C. Proses</button>
+      <button type="button" onclick="setMobilePubState(&#39;success&#39;)" class="px-sm py-xs rounded border border-border-neutral bg-surface">D. Berhasil</button>
+      <button type="button" onclick="setMobilePubState(&#39;error&#39;)" class="px-sm py-xs rounded border border-border-neutral bg-surface">E. Gagal</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const saved = JSON.parse(sessionStorage.getItem('atmosfera_tambah_state') || 'null');
+      const flow = params.get('flow') || 'tambah';
+      const periode = params.get('periode') || (flow === 'edit' ? '2025-12' : (saved && saved.periode) || '2026-02');
+      const jenis = params.get('jenis') || (flow === 'edit' ? 'Observasi' : (saved && saved.jenis) || 'SIMULASI');
+      const monthNames = { '01': 'Januari', '02': 'Februari', '12': 'Desember' };
+      const [yr, mo] = periode.split('-');
+      const periodeLabel = (monthNames[mo] || 'Bulan ' + mo) + ' ' + yr;
+
+      document.getElementById('mp-periode').textContent = periode;
+      if (flow === 'edit') {
+        document.getElementById('mp-btn-pub').textContent = 'Publikasikan Perubahan';
+        document.getElementById('mp-confirm-title').textContent = 'Publikasikan Perubahan ' + periodeLabel + '?';
+        document.getElementById('mp-confirm-desc').textContent = 'Versi publik lama tetap tayang hingga proses berhasil. Perubahan: Bakauheni 38,2 → 38,9.';
+        document.getElementById('mp-r1').textContent = '38,9';
+        document.getElementById('mp-r2').textContent = '24,6';
+        document.getElementById('mp-r3').textContent = '19,8';
+        document.getElementById('mp-success-msg').textContent = 'Perubahan ' + periodeLabel + ' berhasil dipublikasikan.';
+      } else {
+        document.getElementById('mp-confirm-title').textContent = 'Publikasikan Periode ' + periodeLabel + '?';
+        document.getElementById('mp-success-msg').textContent = 'Data ' + periodeLabel + ' berhasil dipublikasikan.';
+      }
+      if (jenis !== 'SIMULASI') {
+        document.getElementById('mp-sim-banner').classList.add('hidden');
+        document.getElementById('mp-jenis').textContent = 'Observasi';
+        document.getElementById('mp-jenis').className = 'px-sm py-xs rounded-full bg-surface-alt text-marron-fonce border border-border-neutral font-label text-label-sm';
+        document.getElementById('mp-success-badge').textContent = 'Observasi';
+        document.getElementById('mp-success-badge').className = 'px-sm py-xs rounded-full bg-surface text-marron-fonce border border-border-neutral font-label text-label-sm shrink-0';
+      }
+      document.getElementById('mp-map-link').href = '../eksplorasi-peta-mobile/EksplorasiPetaMobile.html?periode=' + encodeURIComponent(periode) + '&mode=' + encodeURIComponent(jenis);
+
+      window.setMobilePubState = function (s) {
+        document.getElementById('mp-state-preview').classList.toggle('hidden', s !== 'preview' && s !== 'confirm');
+        document.getElementById('mp-state-confirm').classList.toggle('hidden', s !== 'confirm');
+        document.getElementById('mp-state-loading').classList.toggle('hidden', s !== 'loading');
+        document.getElementById('mp-state-success').classList.toggle('hidden', s !== 'success');
+        document.getElementById('mp-state-error').classList.toggle('hidden', s !== 'error');
+        if (s === 'success') {
+          const pubMap = JSON.parse(sessionStorage.getItem('atmosfera_published_periods') || '{}');
+          pubMap[periode] = { jenis: jenis, status: 'Dipublikasikan', updated: 'Baru saja (Prototype)' };
+          sessionStorage.setItem('atmosfera_published_periods', JSON.stringify(pubMap));
+        }
+        if (window.lucide) lucide.createIcons();
+      };
+      let t = null;
+      window.startMobilePub = function (ok) {
+        if (t) clearTimeout(t);
+        setMobilePubState('loading');
+        t = setTimeout(() => setMobilePubState(ok ? 'success' : 'error'), 900);
+      };
+      setMobilePubState('preview');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATMOSFERA LAMPUNG — Dashboard Admin Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bordeaux': '#16131F',
+        'bordeaux-hover': '#4A3F4B',
+        'bordeaux-soft': '#F0D9E4',
+        'decanting': '#C1A0AC',
+        'vert-pastel': '#BAD797',
+        'vert-dark': '#203607',
+        'jaune-creme': '#FFEDAC',
+        'rose-poudre': '#F0D9E4',
+        'marron-fonce': '#4A3F4B',
+        'midnight-indigo': '#16131F',
+        'page-bg': '#FAF7F9',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F5EDF1',
+        'border-neutral': '#E5D9E0',
+        'text-secondary': '#806C79',
+        'primary': '#16131F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F0D9E4',
+        'on-primary-container': '#16131F',
+        'secondary': '#16131F',
+        'on-secondary': '#FFFFFF',
+        'surface-container': '#F5EDF1',
+        'surface-container-low': '#FAF7F9',
+        'on-surface': '#16131F',
+        'on-surface-variant': '#4A3F4B',
+        'outline': '#806C79',
+        'outline-variant': '#E5D9E0',
+        'status-published-bg': '#E8EDE7',
+        'status-published-border': '#C7D3C5',
+        'status-published-text': '#465947',
+        'status-review-bg': '#F3EBDD',
+        'status-review-border': '#DDCCAE',
+        'status-review-text': '#715936',
+        'status-error-bg': '#F3E1E7',
+        'status-error-border': '#DDB6C3',
+        'status-error-text': '#853F56',
+        'status-info-bg': '#F0D9E4',
+        'status-info-border': '#C1A0AC',
+        'status-info-text': '#4A3F4B',
+        'status-draft-bg': '#F5EDF1',
+        'status-draft-border': '#E5D9E0',
+        'status-draft-text': '#4A3F4B',
+        'simulasi-bg': '#F0D9E4',
+        'simulasi-text': '#16131F',
+        'simulasi-border': '#806C79',
+        'destructive': '#853F56',
+        'destructive-hover': '#713448',
+        'on-destructive': '#FFFFFF',
+        'no2-low': '#FEF08A',
+        'no2-mid': '#FB923C',
+        'no2-high': '#DC2626',
+        'no2-max': '#7F1D1D',
+        'diff-down': '#2563EB',
+        'diff-neutral': '#E5E7EB',
+        'diff-up': '#DC2626',
+        'no-data': '#9CA3AF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-page-bg text-marron-fonce font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Mobile Midnight Indigo (Drawer Toggle) -->
+  <header class="sticky top-0 z-40 bg-midnight-indigo text-on-secondary px-lg h-14 flex items-center justify-between">
+    <div class="flex items-center gap-sm">
+      <button type="button" onclick="document.getElementById(&#39;m-admin-drawer&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Buka menu admin" class="w-9 h-9 rounded flex items-center justify-center hover:bg-bordeaux-hover/60">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <span class="font-title text-title-md text-on-secondary">Admin · Ringkasan</span>
+    </div>
+    <a href="../admin-tambah-periode-mobile/AdminTambahPeriodeMobile.html" class="px-md py-xs rounded bg-bordeaux text-on-primary font-label text-label-sm">+ Tambah</a>
+  </header>
+
+  <!-- Drawer Navigasi Mobile -->
+  <nav id="m-admin-drawer" class="hidden bg-midnight-indigo text-on-secondary px-lg py-md border-t border-surface/15 space-y-xs" aria-label="Menu Admin Mobile">
+    <a href="#ringkasan" class="block px-md py-sm rounded bg-bordeaux-hover font-label text-label-lg">Ringkasan</a>
+    <a href="../admin-data-no2-mobile/AdminDataNo2Mobile.html" class="block px-md py-sm rounded text-bordeaux-soft font-label text-label-lg">Data NO₂</a>
+    <a href="#spasial" class="block px-md py-sm rounded text-bordeaux-soft font-label text-label-lg">Data Spasial</a>
+    <a href="#riwayat" class="block px-md py-sm rounded text-bordeaux-soft font-label text-label-lg">Riwayat</a>
+    <a href="../beranda-mobile/BerandaMobile.html" class="block px-md py-sm rounded text-bordeaux-soft font-label text-label-sm">Kembali ke Portal</a>
+  </nav>
+
+  <main id="ringkasan" class="flex-1 px-lg py-xl space-y-lg">
+    <div class="flex items-center justify-between">
+      <h1 class="font-headline text-headline-lg-mobile text-marron-fonce">Dashboard Data NO₂</h1>
+    </div>
+
+    <a href="../admin-tambah-periode-mobile/AdminTambahPeriodeMobile.html" class="w-full inline-flex items-center justify-center gap-sm py-md rounded bg-bordeaux text-on-primary font-label text-label-lg">
+      <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+      <span>Tambah Periode</span>
+    </a>
+
+    <section class="grid grid-cols-2 gap-md">
+      <div class="col-span-2 bg-surface border border-border-neutral rounded-lg p-lg">
+        <span class="font-label text-label-sm text-text-secondary">Periode Terpublikasi</span>
+        <p class="font-mono text-display-lg-mobile text-marron-fonce mt-xs">60 <span class="text-body-md font-body text-text-secondary">periode (2021–2025)</span></p>
+      </div>
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg">
+        <span class="block font-label text-label-sm text-text-secondary">Draft</span>
+        <p class="font-mono text-headline-md text-bordeaux mt-xs">2</p>
+        <span class="font-label text-label-sm text-text-secondary">Contoh desain</span>
+      </div>
+      <div class="bg-surface border border-border-neutral rounded-lg p-lg">
+        <span class="block font-label text-label-sm text-text-secondary">Perlu Diperiksa</span>
+        <p class="font-mono text-headline-md text-marron-fonce mt-xs">1</p>
+        <span class="font-label text-label-sm text-text-secondary">Contoh desain</span>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border-neutral rounded-lg p-lg space-y-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md text-marron-fonce">Aktivitas Terakhir</h2>
+        <span class="px-sm py-xs rounded-full bg-status-review-bg border border-status-review-border text-status-review-text font-label text-label-sm">Contoh desain</span>
+      </div>
+      <div class="divide-y divide-border-neutral">
+        <div class="py-sm flex items-center justify-between">
+          <div>
+            <span class="font-mono text-label-lg text-marron-fonce font-semibold">2026-01</span>
+            <span class="ml-xs px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI</span>
+            <p class="font-body text-label-sm text-text-secondary mt-xs">Perlu diperiksa · 35/37 kec.</p>
+          </div>
+          <a href="../admin-validasi-mobile/AdminValidasiMobile.html" class="font-label text-label-sm text-bordeaux underline">Periksa</a>
+        </div>
+        <div class="py-sm flex items-center justify-between">
+          <div>
+            <span class="font-mono text-label-lg text-marron-fonce font-semibold">2026-02</span>
+            <span class="ml-xs px-sm py-xs rounded-full bg-simulasi-bg text-simulasi-text border border-simulasi-border font-label text-label-sm">SIMULASI</span>
+            <p class="font-body text-label-sm text-text-secondary mt-xs">Draft siap pratinjau</p>
+          </div>
+          <a href="../admin-pratinjau-publikasi-mobile/AdminPratinjauPublikasiMobile.html" class="font-label text-label-sm text-bordeaux underline">Lanjut</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>
